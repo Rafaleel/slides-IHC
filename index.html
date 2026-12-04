@@ -389,16 +389,19 @@ body.ready #loading{opacity:0;pointer-events:none}
    <div class="card accent-teal">
     <span class="chip">1. Contraste ≥ 4,5:1</span>
     <h3>Corrigir tokens cromáticos</h3>
+    <p><b>Antes:</b> #8F8F8F (3,07:1 &lt; 4,5:1). O axe sugere <code>#727272</code> (4,57:1).</p>
     <p>Substituir o cinza claro (<code>#8F8F8F</code>) dos textos secundários por cor com contraste mínimo de 4,5:1 (WCAG AA).</p>
    </div>
    <div class="card accent-blue">
     <span class="chip blue">2. Rotulagem Acessível</span>
     <h3>Nomear ícones e botões</h3>
+    <p><b>Antes:</b> ícone sem <code>aria-label</code>.</p>
     <p>Garantir <code>aria-label</code> ou texto visível em todos os botões, menus e controles iconográficos.</p>
    </div>
    <div class="card accent-amb">
     <span class="chip amb">3. Navegação por Teclado</span>
     <h3>Foco e ordem lógica</h3>
+    <p><b>Antes:</b> <code>&lt;div&gt;</code> sem Tab nem foco.</p>
     <p>Corrigir sequência de tabulação, usar botões nativos e atribuir foco visível e <code>tabindex="0"</code> aos controles.</p>
    </div>
   </div>
@@ -501,14 +504,14 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <section class="slide tema-escuro xr" data-backup id="bk-evidencias" data-t="0:00" data-notes="Slide de apoio: exemplos tirados dos relatórios brutos publicados pelos autores. Atenção em perguntas: nesses relatórios a falha automática de contraste aparece no ChatGPT e no Claude; Copilot e Gemini passam na regra color-contrast, embora o texto do artigo cite o cinza #8F8F8F também neles.">
+ <section class="slide tema-escuro xr" data-backup id="bk-evidencias" data-t="0:00" data-notes="Slide de apoio: exemplos tirados dos relatórios brutos publicados pelos autores. Atenção em perguntas: nesses relatórios a falha automática de contraste aparece no ChatGPT e no Claude; Copilot e Gemini passam na regra color-contrast, embora o texto do artigo cite o cinza #8F8F8F também neles. O relatório do Gemini também não registra falha de rótulo (button-name ou aria-label), apesar de o artigo dizer que ele repete problemas de contraste e rotulagem.">
   <div class="kick">Backup · Evidências por plataforma</div>
   <h2>O que os relatórios dos autores registraram em 08/06/2025</h2>
   <div class="xr-evid">
    <div><h3>ChatGPT<small>8 falhas · 75%</small></h3><ul><li><b>Contraste 1.4.3</b><span>“Chats” #8F8F8F em #F9F9F9: 3,07:1</span></li><li><b>Nome acessível</b><span>botão de menu sem texto (button-name)</span></li><li><b>ARIA 4.1.2</b><span>aria-expanded em &lt;div type="button"&gt;</span></li><li><b>Teclado*</b><span>#upload-file-btn, #system-hint-button</span></li></ul></div>
    <div><h3>Claude<small>7 falhas · 77%</small></h3><ul><li><b>Contraste 1.4.3</b><span>link #276EB3 em #141413: 3,48:1</span></li><li><b>ARIA 4.1.2</b><span>aria-label em &lt;div&gt; sem role: “Write your prompt to Claude”</span></li><li><b>ARIA 4.1.2</b><span>aria-expanded em &lt;div type="button"&gt;</span></li><li><b>Zoom</b><span>regra meta-viewport</span></li></ul></div>
    <div><h3>Microsoft Copilot<small>7 falhas · 79%</small></h3><ul><li><b>Foco oculto</b><span>&lt;i tabindex="0" aria-hidden="true"&gt; (4 ocorrências)</span></li><li><b>Teclado*</b><span>elemento inalcançável: i:nth-child(4)</span></li><li><b>Ordem do foco*</b><span>2 saltos na tabulação</span></li></ul></div>
-   <div><h3>Google Gemini<small>2 falhas · 92%</small></h3><ul><li><b>Controles aninhados</b><span>botão do menu de modo com outro controle focável dentro (nested-interactive)</span></li><li><b>Ordem do foco*</b><span>começa no botão do microfone (ditado)</span></li></ul></div>
+   <div><h3>Google Gemini<small>2 falhas · 92%</small></h3><ul><li><b>Controles aninhados</b><span>botão do menu de modo com outro controle focável dentro (nested-interactive)</span></li><li><b>Ordem do foco*</b><span>salto do botão do microfone (ditado) para um link</span></li></ul></div>
   </div>
   <p class="xr-source">* item da etapa “Tab stops”, marcado como “requer revisão manual”. Dados completos: nota de rodapé 2 do artigo.</p>
  </section>

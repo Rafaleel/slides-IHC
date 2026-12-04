@@ -50,4 +50,4 @@ Slide de apoio para perguntas sobre os critérios específicos da WCAG 2.2 menci
 
 ## Backup · Slide 13 (bk-evidencias)
 
-Slide de apoio: exemplos tirados dos relatórios brutos publicados pelos autores. Atenção em perguntas: nesses relatórios a falha automática de contraste aparece no ChatGPT e no Claude; Copilot e Gemini passam na regra color-contrast, embora o texto do artigo cite o cinza #8F8F8F também neles.
+Slide de apoio: exemplos tirados dos relatórios brutos publicados pelos autores. Atenção em perguntas: nesses relatórios a falha automática de contraste aparece no ChatGPT e no Claude; Copilot e Gemini passam na regra color-contrast, embora o texto do artigo cite o cinza #8F8F8F também neles. O relatório do Gemini também não registra falha de rótulo (button-name ou aria-label), apesar de o artigo dizer que ele repete problemas de contraste e rotulagem.
