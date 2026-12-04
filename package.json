@@ -1,0 +1,26 @@
+{
+  "name": "deck-3d-template",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node export.mjs",
+    "preview": "vite preview",
+    "check": "node check.mjs",
+    "qa": "node scripts/qa/run.mjs && node scripts/qa/run.mjs --nogl"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.1",
+    "vite": "^8.0.0",
+    "vite-plugin-singlefile": "^2.3.0"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.2.8",
+    "@fontsource/jetbrains-mono": "^5.2.8",
+    "@fontsource/space-grotesk": "^5.2.8",
+    "gsap": "^3.14.2",
+    "katex": "^0.16.22",
+    "three": "0.187.0"
+  }
+}

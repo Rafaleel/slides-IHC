@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Interactive 3D Deck Template</title>
+<style>
+/* Inline loader CSS applies before Vite bundle arrives. */
+html{background:#e9e4d8}
+body:not(.ready)>:not(#loading){visibility:hidden}
+#loading{position:fixed;inset:0;z-index:100;display:grid;place-content:center;justify-items:center;gap:22px;background:#e9e4d8;color:#0b7667;font:600 15px system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:opacity .4s}
+body.ready #loading{opacity:0;pointer-events:none}
+#loading svg{width:96px;height:96px;fill:none;stroke:#0b7667;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#loading path{stroke-dasharray:80;animation:ld-draw 1.6s ease-in-out infinite}
+#loading i{width:220px;height:6px;border-radius:3px;background:#d6ebe6;overflow:hidden}
+#loading i::after{content:"";display:block;width:40%;height:100%;border-radius:3px;background:#0b7667;animation:ld-bar 1.1s ease-in-out infinite}
+@keyframes ld-draw{0%{stroke-dashoffset:80}55%,100%{stroke-dashoffset:0}}
+@keyframes ld-bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){#loading *,#loading i::after{animation:none!important}#loading path{stroke-dasharray:none}#loading{transition:none}}
+</style>
+</head>
+<body>
+<div id="loading" role="status">
+ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+ <span>Loading presentation</span>
+ <i aria-hidden="true"></i>
+</div>
+
+<div id="lobby">
+ <button type="button" id="tech-toggle" aria-controls="tech-drawer" aria-expanded="false" aria-label="Open technology stack panel">
+  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+   <path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>
+  </svg>
+  <span>Stack</span>
+ </button>
+ <div id="tech-backdrop" aria-hidden="true"></div>
+ <aside id="tech-drawer" role="dialog" aria-modal="true" aria-labelledby="tech-title" aria-hidden="true">
+  <div class="tech-head">
+   <div>
+    <p class="tech-kicker">Behind the Scenes · 3D Deck</p>
+    <h2 id="tech-title">How this deck is built</h2>
+   </div>
+   <button type="button" id="tech-close" aria-label="Close technology stack panel">✕</button>
+  </div>
+  <div class="tech-body">
+   <p class="tech-intro">A 100% offline, single-file HTML presentation engine combining real-time 3D WebGL scenes, optional Blender GLB assets, custom shaders, and a complete 2D Plan B fallback.</p>
+   <section class="tech-group">
+    <h3>3D Engine &amp; Shaders</h3>
+    <ul>
+     <li><strong>Three.js + WebGL2</strong><span>Real-time 3D scenes with studio IBL (<code>PMREMGenerator</code> / <code>RoomEnvironment</code>), PBR materials, and contact shadows.</span></li>
+     <li><strong>GLSL Shaders &amp; Post-processing</strong><span><code>EffectComposer</code> + <code>UnrealBloomPass</code> on dark scenes, plus custom GLSL transition wipes and world-space portal clip shaders.</span></li>
+     <li><strong>2× CanvasTexture</strong><span>Crisp Retina-resolution cards and labels rendered directly inside 3D space.</span></li>
+    </ul>
+   </section>
+   <section class="tech-group">
+    <h3>3D Modeling &amp; Motion</h3>
+    <ul>
+     <li><strong>Blender + Python (bpy) → glTF/GLB</strong><span>Optional procedural hero models exported compactly (<code>&lt; 250 KB</code>) and inlined by Vite.</span></li>
+     <li><strong>GSAP 3 + Custom Engine</strong><span>Step-by-step timelines synchronized to speaker clicks, fixed 16:9 stage (<code>1600×900</code>), and automatic 2D Plan B (<code>?nogl</code> / key <code>E</code>).</span></li>
+    </ul>
+   </section>
+   <section class="tech-group">
+    <h3>Typography, Build &amp; QA</h3>
+    <ul>
+     <li><strong>Fontsource + KaTeX</strong><span>Self-hosted offline fonts (<code>Space Grotesk</code>, <code>Inter</code>, <code>JetBrains Mono</code>) and math rendering with zero CDN dependencies.</span></li>
+     <li><strong>Vite + vite-plugin-singlefile</strong><span>Bundles code, CSS, fonts, and <code>.glb</code> models into a single self-contained <code>dist/index.html</code>.</span></li>
+     <li><strong>Playwright (Chromium)</strong><span>Automated PDF export, thumbnail generation, and WebGL + <code>--nogl</code> QA verification.</span></li>
+    </ul>
+   </section>
+  </div>
+ </aside>
+ <header><p>Interactive 3D Deck · Template</p><h1>Your Presentation Title</h1></header>
+ <div id="frame"></div>
+ <nav aria-label="Presentation controls">
+  <div><button type="button" id="lb-prev" aria-label="Previous">←</button><output id="lb-count"></output><button type="button" id="lb-next" aria-label="Next">→</button></div>
+  <div><a href="apresentacao.pdf" download="presentation.pdf" target="_blank">↓ Download PDF</a><button type="button" id="lb-modo" aria-pressed="false">View in 2D</button><button type="button" id="lb-full" class="main">⤢ Fullscreen</button></div>
+ </nav>
+ <p id="girar-dica">Rotate your phone for a larger view.</p>
+ <div id="thumbs"></div>
+</div>
+<button type="button" id="sair" aria-label="Exit fullscreen">✕</button>
+
+<div id="stage">
+ <!-- Slide 1: Light editorial cover with PBR 3D centerpiece -->
+ <section class="slide" id="cover" data-max="1" data-t="0:30" data-notes="Welcome everyone. [click] This is a single-file offline 3D presentation template with WebGL scenes, GSAP choreography, and a full 2D fallback.">
+  <div class="hero-wrap">
+   <div class="tt">
+    <div class="kick">Interactive 3D Deck · Starter Template</div>
+    <h1>Hybrid <em>editorial &amp; 3D</em> presentations in a single offline file</h1>
+    <p class="hero-meta"><b>Author Name</b> · Institution or Event · 2026</p>
+   </div>
+   <div class="hero-visual" aria-hidden="true">
+    <div class="plan-b-badge"><span>3D</span><small>2D Plan B active</small></div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Slide 2: Dark fullscreen 3D cinematic scene with UnrealBloomPass -->
+ <section class="slide" id="scene" data-sec="Architecture" data-transition="wipe" data-max="2" data-fim3d="1" data-t="0:45" data-notes="Here is a fullscreen dark 3D scene with bloom lighting. [click] On click, the card crosses the portal and transforms in world space via a custom GLSL shader. [click] Press E or use ?nogl at any time to reveal the clean 2D fallback.">
+  <div class="kick">Cinematic 3D Scene</div>
+  <h2>Fullscreen WebGL with <span class="teal">real-time shader</span> transformations.</h2>
+  <div class="grid two plan-b-only" style="margin-top:34px">
+   <div class="card"><h3>Input Stage</h3><p>Raw payload enters the local boundary before any remote call.</p></div>
+   <div class="card"><h3>Transformed Output</h3><p>World-space portal shader swaps card state cleanly; in 2D mode, both states remain legible.</p></div>
+  </div>
+ </section>
+
+ <!-- Slide 3: Light editorial slide with step reveals and KaTeX -->
+ <section class="slide" id="content" data-sec="Methodology" data-transition="wipe" data-t="0:45" data-notes="Editorial slides alternate with dark 3D scenes to keep dense information crisp. [click] Cards reveal step by step using data-s attributes. [click] Offline KaTeX renders equations sharply without external CDNs.">
+  <div class="kick">Editorial Layout &amp; Math</div>
+  <h2>Crisp typography, step reveals, and offline equations.</h2>
+  <div class="grid two" style="margin-top:26px">
+   <div class="card" data-s="1">
+    <h3>Step-by-step choreography</h3>
+    <p>Add <code>data-s="1"</code>, <code>data-s="2"</code> to any element for automatic GSAP step reveals, or register a custom Three.js scene in <code>src/slides/index.js</code>.</p>
+   </div>
+   <div class="fbox" data-s="2">
+    <h3>Offline KaTeX formula</h3>
+    <div class="fm" data-display="true" data-katex="\text{Macro-F1} = \frac{1}{|C|} \sum_{c \in C} \frac{2 P_c R_c}{P_c + R_c}">Macro-F1</div>
+    <p class="leg">Fonts and KaTeX CSS are bundled directly into <code>dist/index.html</code>.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- Backup slide -->
+ <section class="slide" data-backup id="bk-refs" data-t="0:00" data-notes="Backup slides appear after the main deck (B1, B2...) for Q&amp;A.">
+  <div class="kick">Backup · Q&amp;A</div>
+  <h2>Supporting references and appendix</h2>
+  <div class="card" style="margin-top:24px">
+   <h3>Keyboard shortcuts</h3>
+   <p><b>→ / Space</b> advance · <b>←</b> back · <b>F</b> fullscreen · <b>E</b> toggle 2D/3D · <b>N</b> speaker notes · <b>T</b> full script · <b>?</b> help.</p>
+  </div>
+ </section>
+
+ <div id="wipe"></div>
+ <div id="sec"></div>
+ <div id="bar"></div>
+ <div id="foot"><span id="fl">Interactive 3D Deck Template</span><span id="pg"></span></div>
+ <div id="notes"></div>
+ <div id="jump"></div>
+ <div id="toast"></div>
+ <div id="sound-ind"></div>
+ <div id="black"></div>
+ <div id="script"></div>
+ <div id="help">
+  <div class="box">
+   <h3>Keyboard Shortcuts</h3>
+   <div><span>→ / Space</span><b>Next step / slide</b></div>
+   <div><span>← / Backspace</span><b>Previous</b></div>
+   <div><span>F</span><b>Fullscreen</b></div>
+   <div><span>E</span><b>Toggle WebGL / 2D Plan B</b></div>
+   <div><span>N / T</span><b>Speaker notes / Full script</b></div>
+   <div><span>R</span><b>Replay current slide</b></div>
+   <div><span>M</span><b>Toggle subtle sound</b></div>
+   <div><span>0–9 + Enter</span><b>Jump to slide number</b></div>
+  </div>
+ </div>
+</div>
+
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
