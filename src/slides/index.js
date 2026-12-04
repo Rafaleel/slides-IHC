@@ -3,13 +3,11 @@
 import {
   buildCoverGL,
   buildContextoGL,
-  buildMetodoGL,
   buildRecomendacoesGL,
 } from '../gl/ihc-scenes.js';
 
 export const slideBuilders = {
   cover: buildCoverGL,
   contexto: buildContextoGL,
-  metodo: buildMetodoGL,
   recomendacoes: buildRecomendacoesGL,
 };
