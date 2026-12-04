@@ -350,8 +350,8 @@ body.dark-css #bar {
   position: absolute;
   left: 100px;
   right: 100px;
-  top: 252px;
-  height: 295px;
+  top: 236px;
+  height: 312px;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 20px;
@@ -375,8 +375,8 @@ body.dark-css #bar {
 }
 .xr-scan {
   left: 90px;
-  top: 238px;
-  height: 322px;
+  top: 226px;
+  height: 332px;
   z-index: 3;
   visibility: hidden;
 }
@@ -462,8 +462,8 @@ body.lobby #lb-count {
 }
 .xr-note {
   position: absolute;
-  right: 100px;
-  top: 218px;
+  left: 100px;
+  top: 742px;
   z-index: 2;
   font: 500 16px var(--M);
   color: #c4c4dc;
@@ -818,4 +818,74 @@ body.no-gl #stage > .slide.xr .cine-caption {
 }
 #recomendacoes .plan-b-only p + p {
   margin-top: 12px;
+}
+
+/* Real captures (slides 3 and 8). */
+.xr-plats img {
+  width: 100%;
+  height: 206px;
+  object-fit: cover;
+  border: 1px solid #3a3d63;
+  border-radius: 10px;
+}
+#stage > .slide.xr .xr-fixes > div {
+  gap: 10px;
+  padding-top: 140px;
+}
+body.no-gl #stage > .slide.xr .xr-fixes > div {
+  padding-top: 14px;
+}
+.xr-shot {
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+.xr-shot img {
+  width: 100%;
+  height: 72px;
+  object-fit: contain;
+  background: #05060b;
+  border-radius: 10px;
+}
+.xr-shot figcaption {
+  min-height: 44px;
+  font-size: 17px;
+  line-height: 1.3;
+  text-align: center;
+  color: #c4c4dc;
+}
+.xr-shot figcaption b {
+  color: #ffd600;
+}
+.xr-when {
+  position: absolute;
+  left: 100px;
+  top: 752px;
+  z-index: 2;
+  font: 500 15px var(--M);
+  color: #c4c4dc;
+}
+#recomendacoes .plan-b-only .xr-shot {
+  margin: 10px 0;
+}
+
+/* Summary bars cut from the authors' own reports (slide 6). */
+.xr-reports {
+  position: absolute;
+  left: 100px;
+  right: 100px;
+  top: 652px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 40px;
+}
+.xr-reports figure {
+  margin: 0;
+  display: grid;
+  gap: 5px;
+  font-size: 19px;
+}
+.xr-reports img {
+  width: 100%;
+  height: 34px;
 }

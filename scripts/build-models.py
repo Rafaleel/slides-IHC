@@ -140,28 +140,6 @@ def build_access_figure():
     export_glb("access-figure.glb")
 
 
-def build_chat_window():
-    """Generative-AI chat UI with an alert badge (contexto portal)."""
-    clear_scene()
-    frame = make_material("Frame", (0.045, 0.07, 0.11), roughness=0.35, metallic=0.55)
-    text = make_material("Text", PAPER, roughness=0.5, metallic=0.0, glow=0.35)
-    accent = make_material("AccentGlow", TEAL, glow=1.6)
-    box((2.2, 0.14, 1.65), (0, 0, 0), frame, bevel=0.1)
-    box((2.0, 0.04, 0.035), (0, -0.09, 0.55), accent, bevel=0.01)
-    for i in range(3):
-        ball(0.045, (-0.9 + i * 0.15, -0.08, 0.68), accent)
-    box((1.15, 0.09, 0.32), (-0.35, -0.1, 0.26), frame, bevel=0.1)
-    box((0.85, 0.03, 0.055), (-0.4, -0.16, 0.31), text, bevel=0.01)
-    box((0.55, 0.03, 0.055), (-0.55, -0.16, 0.19), text, bevel=0.01)
-    box((1.15, 0.09, 0.32), (0.35, -0.1, -0.17), accent, bevel=0.1)
-    box((1.5, 0.08, 0.22), (-0.2, -0.1, -0.6), frame, bevel=0.09)
-    disc(0.13, 0.1, (0.8, -0.11, -0.6), accent)
-    disc(0.3, 0.12, (0.98, -0.2, 0.7), accent)
-    box((0.07, 0.04, 0.22), (0.98, -0.28, 0.75), text, bevel=0.025)
-    ball(0.045, (0.98, -0.27, 0.55), text)
-    export_glb("chat-window.glb")
-
-
 def build_fix_contrast():
     clear_scene()
     accent = make_material("AccentGlow", TEAL, glow=1.3)
@@ -203,7 +181,6 @@ def build_fix_tab():
 
 if __name__ == "__main__":
     build_access_figure()
-    build_chat_window()
     build_fix_contrast()
     build_fix_label()
     build_fix_tab()

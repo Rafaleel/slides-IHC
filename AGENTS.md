@@ -37,10 +37,10 @@ Every edit must preserve all required sections:
 ## Architecture & Key Files
 
 - `index.html` — All 11 main slides + 1 backup slide (`#bk-wcag`), lobby chrome, speaker notes (`data-notes` with `[clique]` markers), and durations (`data-t`).
-- `src/gl/ihc-scenes.js` — Custom Three.js scenes (`buildCoverGL`, `buildContextoGL`, `buildMetodoGL`, `buildRecomendacoesGL`).
+- `src/gl/ihc-scenes.js` — Custom Three.js scenes (`buildCoverGL`, `buildContextoScan`, `buildRecomendacoesGL`).
 - `src/gl/cine.js` — Dark cinematic kit (`CINE_STAGE`, `createCineSet`, `createGlassCard`, `createFlow`, `moveCamera`, `applyCamera`). Note: `drawCardFace` uses fixed `keyW = 230px`, so keep card row `key` labels **≤ 7 characters** to avoid overlapping value pills.
 - `src/gl/core.js` — Shared `WebGLRenderer`, `createGLStage`, `createContactShadow`, `loadModel`, `createPortalSwapMaterial`, `PALETTE`.
-- `src/slides/index.js` — Maps slide `id`s to 3D builders (`cover`, `contexto`, `metodo`, `recomendacoes`).
+- `src/slides/index.js` — Maps slide `id`s to 3D builders (`cover`, `contexto`, `recomendacoes`).
 - `src/styles.css` — Light editorial (`#f4f1ea`) and dark cinematic (`#0b0f14`) design system + Plan B (`body.no-gl`) overrides.
 - `src/lobby.js` — Progressive thumbnail unlock, tech drawer, and `Ver em 2D` / `Ver em 3D` toggle.
 - `script.md` — Generated speaker script (`npm run check -- --write`).
@@ -52,7 +52,7 @@ Every edit must preserve all required sections:
 |---|---|---|---|---|---|
 | 1 | `cover` | Light editorial + 3D PBR | Antone | 0:30 | 1 |
 | 2 | `tema-ihc` | Light editorial | Antone | 0:50 | 2 |
-| 3 | `contexto` | Dark fullscreen 3D | Antone | 0:55 | 2 |
+| 3 | `contexto` | Dark, real captures + scanner | Antone | 0:55 | 2 |
 | 4 | `objetivo` | Light editorial | Rafael | 0:45 | 2 |
 | 5 | `metodo` | Dark fullscreen 3D | Rafael | 1:25 | 2 |
 | 6 | `resultados` | Light editorial + KaTeX | Rodrigo | 1:05 | 2 |

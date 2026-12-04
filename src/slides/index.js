@@ -2,12 +2,12 @@
 // Slides without an entry here automatically use the generic `data-s="N"` reveal timeline from `engine.js`.
 import {
   buildCoverGL,
-  buildContextoGL,
+  buildContextoScan,
   buildRecomendacoesGL,
 } from '../gl/ihc-scenes.js';
 
 export const slideBuilders = {
   cover: buildCoverGL,
-  contexto: buildContextoGL,
+  contexto: buildContextoScan,
   recomendacoes: buildRecomendacoesGL,
 };

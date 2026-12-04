@@ -141,33 +141,14 @@ body.ready #loading{opacity:0;pointer-events:none}
  <section class="slide tema-escuro xr" id="contexto" data-sec="Contexto" data-transition="wipe" data-max="2" data-t="0:55" data-notes="[Antone] Qual é o problema que motiva o estudo? Plataformas como ChatGPT, Microsoft Copilot, Google Gemini e Claude tornaram-se ferramentas cotidianas para estudo, trabalho e criação. [clique] Apesar dessa adoção massiva, poucos estudos verificam se essas interfaces atendem à WCAG. [clique] Quando o feixe da inspeção passa, a literatura revela barreiras graves: Acosta-Vargas et al. (2024) encontraram problemas significativos em 50 aplicações de IA; Sarangam (2024) mostrou que a maioria dos chatbots ainda carece de suporte nativo a leitores de tela; e estudos clássicos como Vigo et al. (2013) e Brajnik (2009) alertam para os limites dos verificadores automáticos. Passo agora para o Rafael apresentar o objetivo e o método.">
   <div class="kick">Contexto &amp; Problema</div>
   <h2>Adoção global massiva, mas <span class="teal">barreiras persistentes</span> para pessoas com deficiência.</h2>
-  <p class="xr-line xr-gl">Uso massivo em tarefas acadêmicas, profissionais e criativas. <b>Alta tecnologia = inclusiva?</b></p>
-  <div class="xr-plats xr-gl"><div><strong>ChatGPT</strong><span class="xr-q">? WCAG 2.2</span></div><div><strong>Copilot</strong><span class="xr-q">? WCAG 2.2</span></div><div><strong>Gemini</strong><span class="xr-q">? WCAG 2.2</span></div><div><strong>Claude</strong><span class="xr-q">? WCAG 2.2</span></div></div>
-  <small class="xr-note xr-gl">interface ilustrativa</small>
-  <div class="xr-beam xr-gl xr-scan" aria-hidden="true"></div>
-  <ul class="xr-finds xr-gl"><li><b>Acosta-Vargas et al. (2024)</b>problemas significativos de acessibilidade em 50 aplicações de IA.</li><li><b>Sarangam (2024)</b>chatbots generativos sem compatibilidade nativa com leitores de tela.</li><li><b>Vigo et al. (2013) &amp; Brajnik (2009)</b>cautela ao interpretar verificadores automáticos.</li></ul>
-  <div class="cine-caption">
+  <p class="xr-line">Uso massivo em tarefas acadêmicas, profissionais e criativas. <b>Alta tecnologia = inclusiva?</b></p>
+  <div class="xr-plats"><div><strong>ChatGPT</strong><img src="/src/assets/screens/home-chatgpt.webp" alt="Tela inicial do ChatGPT em tema escuro: pergunta de abertura e campo de mensagem com botões de anexar, ditar e voz."><span class="xr-q" data-s="1">? WCAG 2.2</span></div><div><strong>Copilot</strong><img src="/src/assets/screens/home-copilot.webp" alt="Página pública do Microsoft Copilot sem login: título Entre no Copilot, uma frase de apresentação e o botão Entrar."><span class="xr-q" data-s="1">? WCAG 2.2</span></div><div><strong>Gemini</strong><img src="/src/assets/screens/home-gemini.webp" alt="Tela inicial do Gemini em tema escuro: saudação, campo de mensagem e as opções Chat e Tarefas."><span class="xr-q" data-s="1">? WCAG 2.2</span></div><div><strong>Claude</strong><img src="/src/assets/screens/home-claude.webp" alt="Tela inicial do Claude em tema escuro: saudação e campo de mensagem com botões de anexar, ditar e voz."><span class="xr-q" data-s="1">? WCAG 2.2</span></div></div>
+  <small class="xr-note">capturas de 04/12/2026, interface atual (auditoria: 08/06/2025) · Copilot sem login</small>
+  <div class="xr-beam xr-scan" aria-hidden="true"></div>
+  <ul class="xr-finds"><li data-s="2"><b>Acosta-Vargas et al. (2024)</b>problemas significativos de acessibilidade em 50 aplicações de IA.</li><li data-s="2"><b>Sarangam (2024)</b>chatbots generativos sem compatibilidade nativa com leitores de tela.</li><li data-s="2"><b>Vigo et al. (2013) &amp; Brajnik (2009)</b>cautela ao interpretar verificadores automáticos.</li></ul>
+  <div class="cine-caption" data-s="1">
    <span><b>Lacuna da literatura:</b> poucas auditorias atualizadas comparam as interfaces públicas de IA frente à WCAG 2.2.</span>
    <span>Acosta-Vargas (2024) · Sarangam (2024) · Vigo (2013)</span>
-  </div>
-  <div class="grid two plan-b-only" style="margin-top:26px">
-   <div class="card accent-blue">
-    <span class="chip blue">Cenário Atual</span>
-    <h3>Interfaces de IA no cotidiano</h3>
-    <ul>
-     <li>Uso massivo de ChatGPT, Copilot, Gemini e Claude em tarefas acadêmicas, profissionais e criativas.</li>
-     <li>Alta sofisticação tecnológica gera a falsa impressão de inclusão automática.</li>
-    </ul>
-   </div>
-   <div class="card accent-red">
-    <span class="chip red">Problema Identificado</span>
-    <h3>Evidências prévias de exclusão</h3>
-    <ul>
-     <li><b>Acosta-Vargas et al. (2024):</b> problemas significativos de acessibilidade em 50 aplicações de IA.</li>
-     <li><b>Sarangam (2024):</b> chatbots generativos sem compatibilidade nativa com leitores de tela.</li>
-     <li><b>Vigo et al. (2013) &amp; Brajnik (2009):</b> cautela ao interpretar verificadores automáticos.</li>
-    </ul>
-   </div>
   </div>
  </section>
 
@@ -306,7 +287,8 @@ body.ready #loading{opacity:0;pointer-events:none}
     </div>
    </div>
   </div>
-  <p class="xr-source">Fonte: Tabela 1 do artigo. As contagens conferem com os quatro relatórios publicados pelos autores (08/06/2025).</p>
+  <div class="xr-reports" data-s="2"><figure><figcaption><b>ChatGPT</b> 8 falhas · 24 aprovados</figcaption><img src="/src/assets/screens/report-chatgpt.webp" alt="Barra de resumo do relatório do ChatGPT: 8 falhas em vermelho, 3 itens em cinza e 24 aprovados em verde."></figure><figure><figcaption><b>Copilot</b> 7 falhas · 27 aprovados</figcaption><img src="/src/assets/screens/report-copilot.webp" alt="Barra de resumo do relatório do Copilot: 7 falhas em vermelho, 3 itens em cinza e 27 aprovados em verde."></figure><figure><figcaption><b>Gemini</b> 2 falhas · 24 aprovados</figcaption><img src="/src/assets/screens/report-gemini.webp" alt="Barra de resumo do relatório do Gemini: 2 falhas em vermelho, 4 itens em cinza e 24 aprovados em verde."></figure><figure><figcaption><b>Claude</b> 7 falhas · 24 aprovados</figcaption><img src="/src/assets/screens/report-claude.webp" alt="Barra de resumo do relatório do Claude: 7 falhas em vermelho, 3 itens em cinza e 24 aprovados em verde."></figure></div>
+  <p class="xr-source">Fonte: Tabela 1 do artigo. Barras: recortes dos quatro relatórios publicados pelos autores (08/06/2025).</p>
  </section>
 
  <!-- Slide 7: Discussão & Exemplos Reais de Violações (Rodrigo · 1:20) -->
@@ -366,20 +348,24 @@ body.ready #loading{opacity:0;pointer-events:none}
   <div class="xr-fixes xr-gl">
    <div>
     <h3>1. Contraste ≥ 4,5:1</h3>
+    <figure class="xr-shot"><img src="/src/assets/screens/fix-contrast-claude.webp" alt="Campo de mensagem do Claude: o texto de exemplo aparece em cinza sobre fundo cinza escuro."><figcaption><b>Claude hoje:</b> texto de exemplo com 3,48:1</figcaption></figure>
     <p class="xr-before" data-s="1"><b>Antes:</b> #8F8F8F (3,07:1 &lt; 4,5:1)</p>
     <p class="xr-after" data-s="2"><b>Depois:</b> Substituir o cinza dos textos secundários por cor com no mínimo 4,5:1. O axe sugere <code>#727272</code> (4,57:1).</p>
    </div>
    <div>
     <h3>2. Rotulagem acessível</h3>
+    <figure class="xr-shot"><img src="/src/assets/screens/fix-label-gemini.webp" alt="Campo de mensagem do Gemini com o botão de anexar, o seletor de modo Neon e o microfone."><figcaption><b>Gemini hoje:</b> o seletor se anuncia “Abrir seletor de modo. No momento: Neon”</figcaption></figure>
     <p class="xr-before" data-s="1"><b>Antes:</b> ícone sem <code>aria-label</code></p>
     <p class="xr-after" data-s="2"><b>Depois:</b> Garantir <code>aria-label</code> ou texto visível em todos os botões, menus e ícones.</p>
    </div>
    <div>
     <h3>3. Navegação por teclado</h3>
+    <figure class="xr-shot"><img src="/src/assets/screens/fix-tab-chatgpt.webp" alt="Botão de anexar do ChatGPT com anel de foco azul e a dica Adicionar arquivos e mais."><figcaption><b>ChatGPT hoje:</b> o “+” recebe Tab e mostra o foco</figcaption></figure>
     <p class="xr-before" data-s="1"><b>Antes:</b> <code>&lt;div&gt;</code> sem Tab nem foco</p>
     <p class="xr-after" data-s="2"><b>Depois:</b> Corrigir a ordem de tabulação, usar botões nativos, foco visível e <code>tabindex="0"</code>.</p>
    </div>
   </div>
+  <small class="xr-when">Capturas e medições de 04/12/2026, sessão logada: não são as páginas auditadas em 08/06/2025.</small>
   <div class="xr-beam xr-gl xr-scan" aria-hidden="true"></div>
   <div class="cine-caption">
    <span><b>Baixo custo de correção:</b> ajustes restritos ao HTML/CSS/ARIA resolvem a maior parte das falhas críticas e graves.</span>
@@ -389,18 +375,21 @@ body.ready #loading{opacity:0;pointer-events:none}
    <div class="card accent-teal">
     <span class="chip">1. Contraste ≥ 4,5:1</span>
     <h3>Corrigir tokens cromáticos</h3>
+    <figure class="xr-shot"><img src="/src/assets/screens/fix-contrast-claude.webp" alt="Campo de mensagem do Claude: o texto de exemplo aparece em cinza sobre fundo cinza escuro."><figcaption><b>Claude hoje:</b> texto de exemplo com 3,48:1</figcaption></figure>
     <p><b>Antes:</b> #8F8F8F (3,07:1 &lt; 4,5:1). O axe sugere <code>#727272</code> (4,57:1).</p>
     <p>Substituir o cinza claro (<code>#8F8F8F</code>) dos textos secundários por cor com contraste mínimo de 4,5:1 (WCAG AA).</p>
    </div>
    <div class="card accent-blue">
     <span class="chip blue">2. Rotulagem Acessível</span>
     <h3>Nomear ícones e botões</h3>
+    <figure class="xr-shot"><img src="/src/assets/screens/fix-label-gemini.webp" alt="Campo de mensagem do Gemini com o botão de anexar, o seletor de modo Neon e o microfone."><figcaption><b>Gemini hoje:</b> o seletor se anuncia “Abrir seletor de modo. No momento: Neon”</figcaption></figure>
     <p><b>Antes:</b> ícone sem <code>aria-label</code>.</p>
     <p>Garantir <code>aria-label</code> ou texto visível em todos os botões, menus e controles iconográficos.</p>
    </div>
    <div class="card accent-amb">
     <span class="chip amb">3. Navegação por Teclado</span>
     <h3>Foco e ordem lógica</h3>
+    <figure class="xr-shot"><img src="/src/assets/screens/fix-tab-chatgpt.webp" alt="Botão de anexar do ChatGPT com anel de foco azul e a dica Adicionar arquivos e mais."><figcaption><b>ChatGPT hoje:</b> o “+” recebe Tab e mostra o foco</figcaption></figure>
     <p><b>Antes:</b> <code>&lt;div&gt;</code> sem Tab nem foco.</p>
     <p>Corrigir sequência de tabulação, usar botões nativos e atribuir foco visível e <code>tabindex="0"</code> aos controles.</p>
    </div>
