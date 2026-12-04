@@ -5,16 +5,14 @@
 ## Guidance for Claude When Refining This Project & the `deck-3d` Skill
 
 ### 1. Refining 3D Scenes & Page Polish
-- **3D scenes live in `src/gl/ihc-scenes.js`** and are registered in `src/slides/index.js`.
-- **Upgrading procedural primitives to Blender `.glb` hero assets (optional):**
-  - Write a procedural script at `scripts/build-models.py` and run `blender --background --python scripts/build-models.py`.
-  - Keep every `.glb` **< 250 KB** (clean bevels, Principled BSDF materials, applied transforms, no bloated image textures; name accent materials `Accent*` to work with `tintModel` in `src/gl/cine.js`).
-  - Save models to `src/assets/models/` and import with `?url`, then load via `loadModel(url, onReady)` from `src/gl/core.js`.
-- **3D typography & framing guardrails:**
-  - `drawCardFace` (`src/gl/cine.js`) allocates `keyW = 230px`; keep row `key` strings **≤ 7 characters** (or widen `keyW` cleanly in `cine.js` if longer keys are needed).
-  - Keep dark 3D centerpieces between `y = 1.9` and `y = 2.6` (with camera `ty ≈ 2.25–2.35`) so they never collide with the top `.kick` + `<h2>` header or bottom `.cine-caption` / `#foot`.
-  - Keep click steps synchronized: every `data-max` / `data-s` count in `index.html` must match `[clique]` markers in `data-notes` (`npm run check -- --write` enforces this and refreshes `script.md`).
-- **Custom neighbor transitions:** register in `src/passagens/index.js` if adding slide-to-slide morph transitions.
+- **Visual identity ("X-ray"):** every slide is `class="slide tema-escuro xr"`; styles live in `src/xray.css` scoped as `#stage > .slide.xr` (the id beats the template's fullscreen and Plan B paper rules). Accents: yellow `#ffd600`, lilac `#b9a2ff`, lime `#c6f24e`, coral `#ff8a7e` on `#0a0b14`. Don't bring back the template look (paper grid, light cones, portal ring, glass cards).
+- **Fonts:** `Atkinson Hyperlegible Next` (latin subsets) for headings and body, `JetBrains Mono` for code. Card text >= 22px where it fits.
+- **3D scenes live in `src/gl/ihc-scenes.js`** and are registered in `src/slides/index.js`. Fullscreen stages use `alpha: true`, `fov: 30` and the camera at `4.5 / tan(15°)`, so 1 world unit = 100 stage px and props line up with HTML columns. Article text stays in HTML.
+- **Plan B pairing:** WebGL-only HTML gets `.xr-gl`; its 2D replacement is `.plan-b-only`, which is only allowed on slides with `.gl-stage.is-fullscreen` (QA rule). Custom builders put DOM reveals outside `if (gl)`.
+- **Blender models:** edit `scripts/build-models.py`, run `blender --background --python scripts/build-models.py`; each `.glb` < 250 KB in `src/assets/models/`, tinted materials named `Accent*`.
+- **Click steps:** every `data-max` / `data-s` count must match `[clique]` markers in `data-notes` (`npm run check -- --write` enforces this and refreshes `script.md`).
+- **Contrast:** all text >= 4.5:1 (3:1 if large) in both modes; the only exceptions are the labeled bad samples. `npm run qa` does not check contrast or overflow: screenshot changed slides at 1600x900.
+- **Evidence:** redrawn elements come from the authors' audit reports (article footnote 2) and say so. The article claims `#8F8F8F` also on Copilot and Gemini, but their reports pass `color-contrast`; don't attribute that failure to them in new evidence.
 
 ### 2. Updating the `deck-3d` Skill
 If the user asks to propagate improvements back into the reusable `deck-3d` skill:

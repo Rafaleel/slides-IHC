@@ -4,7 +4,7 @@ import { LEVE } from './leve.js';
 
 export const COR = { teal: '#2dd4bf', amb: '#fbbf24', red: '#ff6b5e', blue: '#5ab0ff', grey: '#94a3b8', white: '#f1f5f9', text: '#dbe5f0' };
 const PPU = 150; // pixels de canvas por unidade da cena
-const FONTE = { H: '"Space Grotesk", sans-serif', B: 'Inter, sans-serif', M: '"JetBrains Mono", monospace' };
+const FONTE = { H: '"Atkinson Hyperlegible Next", sans-serif', B: '"Atkinson Hyperlegible Next", sans-serif', M: '"JetBrains Mono", monospace' };
 
 /** Quebra `texto` em linhas que cabem em `max` px. */
 function quebrar(ctx, texto, max) {

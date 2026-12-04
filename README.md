@@ -8,7 +8,7 @@ A reusable starter template for **single-file, 100% offline, hybrid 2D + 3D WebG
 - **Hybrid Light ↔ Dark visual language**:
   - Editorial cream slides (`#f4f1ea`) with crisp typography, cards, and offline KaTeX math.
   - Fullscreen cinematic dark 3D scenes (`#0b0f14`) powered by Three.js WebGL2, `EffectComposer` + `UnrealBloomPass`, `RoomEnvironment` PBR IBL, `2× CanvasTexture` cards, and custom GLSL shaders.
-- **Zero-CDN single-file output**: `npm run build` bundles JS, CSS, self-hosted fonts (`Space Grotesk`, `Inter`, `JetBrains Mono`), KaTeX, and `.glb` models into a single `dist/index.html` (`< 8 MB`).
+- **Zero-CDN single-file output**: `npm run build` bundles JS, CSS, self-hosted fonts (`Atkinson Hyperlegible Next`, `JetBrains Mono`), KaTeX, and `.glb` models into a single `dist/index.html` (`< 8 MB`).
 - **Automatic Plan B (2D fallback)**: `?nogl`, the `E` key, the lobby "View in 2D" button, or WebGL context loss seamlessly reveals the legible 2D version.
 - **Lobby experience**: navigable preview, numbered thumbnails with progressive unlock on first visit, collapsible left technology-stack sidebar, fullscreen mode, and downloadable PDF (`dist/apresentacao.pdf`).
 - **Speaker workflow & QA**: click-synchronized speaker notes (`data-notes`, `data-max`, `data-t`), `check.mjs` validator, and Playwright QA for both WebGL and `--nogl`.
