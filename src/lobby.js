@@ -28,13 +28,13 @@ export function initLobby(deck) {
       button.dataset.title = title;
       if (locked) button.classList.add('is-locked');
       button.title = locked
-        ? `Slide ${num} — advance or click to reveal preview`
+        ? `Slide ${num} — avance ou clique para revelar`
         : title
           ? `${num}. ${title}`
           : `Slide ${num}`;
       button.setAttribute(
         'aria-label',
-        locked ? `Slide ${num}, preview locked` : title ? `Slide ${num}: ${title}` : `Slide ${num}`
+        locked ? `Slide ${num}, prévia bloqueada` : title ? `Slide ${num}: ${title}` : `Slide ${num}`
       );
       button.innerHTML = `<span class="thumb-num" aria-hidden="true">${num}</span><small class="thumb-title"></small><span class="thumb-lock" aria-hidden="true">${LOCK_ICON}</span>`;
       button.querySelector('.thumb-title').textContent = title;
@@ -67,7 +67,7 @@ export function initLobby(deck) {
       e.currentTarget.blur();
       const is2D = deck.modo(e.currentTarget.getAttribute('aria-pressed') !== 'true');
       e.currentTarget.setAttribute('aria-pressed', String(is2D));
-      e.currentTarget.textContent = is2D ? 'View in 3D' : 'View in 2D';
+      e.currentTarget.textContent = is2D ? 'Ver em 3D' : 'Ver em 2D';
     });
   }
 
@@ -116,7 +116,7 @@ export function initLobby(deck) {
       seen.add(cur);
       revealThumb(strip.children[cur]);
     }
-    $('#lb-count').textContent = cur < main ? `${cur + 1} of ${main}` : `backup ${cur - main + 1}`;
+    $('#lb-count').textContent = cur < main ? `${cur + 1} de ${main}` : `backup ${cur - main + 1}`;
     [...strip.children].forEach((b, i) => b.setAttribute('aria-current', String(i === cur)));
     const active = strip.children[cur];
     if (active) {

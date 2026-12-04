@@ -72,46 +72,57 @@ try {
     fail('Escape did not close tech drawer');
   }
 
-  // Navigate across all slides and verify progressive unlock + dark 3D scene / Plan B
+  // Navigate across all slides and verify progressive unlock + dark 3D scenes / Plan B
   const meta = await page.evaluate(() => window.__deck.getSlidesMeta());
+  const darkSlides = [];
   for (const s of meta) {
     await page.evaluate(([i, maxStep]) => window.__deck.go(i, maxStep, true), [s.index, s.maxStep]);
     await page.waitForTimeout(120);
-    if (s.index === 1) {
-      const sceneCheck = await page.evaluate(() => ({
+    const sceneCheck = await page.evaluate((idx) => {
+      const slideEl = document.querySelectorAll('#stage > .slide')[idx];
+      const stageEl = slideEl?.querySelector('.gl-stage.is-fullscreen');
+      const planBEl = slideEl?.querySelector('.plan-b-only');
+      if (!stageEl && !planBEl) return null;
+      const stageVisible = (() => {
+        if (!stageEl) return false;
+        const cs = getComputedStyle(stageEl);
+        return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.9;
+      })();
+      return {
+        id: slideEl.id,
         darkBody: document.body.classList.contains('dark-slide'),
-        stageVisible: (() => {
-          const el = document.querySelector('#scene .gl-stage.is-fullscreen');
-          if (!el) return false;
-          const cs = getComputedStyle(el);
-          return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > 0.9;
-        })(),
-        planBVisible: getComputedStyle(document.querySelector('#scene .plan-b-only')).display !== 'none',
-      }));
+        stageVisible,
+        planBVisible: planBEl ? getComputedStyle(planBEl).display !== 'none' : false,
+      };
+    }, s.index);
+    if (sceneCheck) {
+      darkSlides.push({ index: s.index, id: sceneCheck.id });
       if (nogl) {
-        if (!sceneCheck.planBVisible) fail('slide 2 Plan B content should be visible under --nogl');
+        if (!sceneCheck.planBVisible) fail(`slide "${sceneCheck.id}" Plan B content should be visible under --nogl`);
       } else {
         if (!sceneCheck.darkBody || !sceneCheck.stageVisible) {
-          fail(`slide 2 dark fullscreen 3D stage not active: ${JSON.stringify(sceneCheck)}`);
+          fail(`slide "${sceneCheck.id}" dark fullscreen 3D stage not active: ${JSON.stringify(sceneCheck)}`);
         }
       }
     }
   }
+  if (darkSlides.length < 1) fail('expected at least one dark fullscreen 3D slide');
 
   const lockedAfter = await page.evaluate(() => document.querySelectorAll('#thumbs button.is-locked').length);
   if (lockedAfter !== 0) fail(`expected all thumbnails unlocked after visiting all slides, got ${lockedAfter} locked`);
 
-  // Verify Plan B toggle (E key) on slide 2 when in WebGL mode
+  // Verify Plan B toggle (E key) on the first dark 3D slide when in WebGL mode
   if (!nogl) {
-    await page.evaluate(() => window.__deck.go(1, 0, true));
+    const firstDark = darkSlides[0];
+    await page.evaluate((idx) => window.__deck.go(idx, 0, true), firstDark.index);
     await page.waitForTimeout(100);
     await page.keyboard.press('e');
     await page.waitForTimeout(150);
-    const afterE = await page.evaluate(() => ({
+    const afterE = await page.evaluate((id) => ({
       noGL: document.body.classList.contains('no-gl'),
-      planBVisible: getComputedStyle(document.querySelector('#scene .plan-b-only')).display !== 'none',
-    }));
-    if (!afterE.noGL || !afterE.planBVisible) fail(`E key did not activate Plan B: ${JSON.stringify(afterE)}`);
+      planBVisible: getComputedStyle(document.querySelector(`#${id} .plan-b-only`)).display !== 'none',
+    }), firstDark.id);
+    if (!afterE.noGL || !afterE.planBVisible) fail(`E key did not activate Plan B on #${firstDark.id}: ${JSON.stringify(afterE)}`);
     await page.keyboard.press('e');
     await page.waitForTimeout(150);
   }

@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Interactive 3D Deck Template</title>
+<title>Acessibilidade em Plataformas de IA Generativa — IHC</title>
 <style>
 /* Inline loader CSS applies before Vite bundle arrives. */
 html{background:#e9e4d8}
@@ -22,12 +22,12 @@ body.ready #loading{opacity:0;pointer-events:none}
 <body>
 <div id="loading" role="status">
  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
- <span>Loading presentation</span>
+ <span>Carregando apresentação</span>
  <i aria-hidden="true"></i>
 </div>
 
 <div id="lobby">
- <button type="button" id="tech-toggle" aria-controls="tech-drawer" aria-expanded="false" aria-label="Open technology stack panel">
+ <button type="button" id="tech-toggle" aria-controls="tech-drawer" aria-expanded="false" aria-label="Abrir painel de tecnologias">
   <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
    <path d="M12 2 3 7l9 5 9-5-9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>
   </svg>
@@ -37,105 +37,434 @@ body.ready #loading{opacity:0;pointer-events:none}
  <aside id="tech-drawer" role="dialog" aria-modal="true" aria-labelledby="tech-title" aria-hidden="true">
   <div class="tech-head">
    <div>
-    <p class="tech-kicker">Behind the Scenes · 3D Deck</p>
-    <h2 id="tech-title">How this deck is built</h2>
+    <p class="tech-kicker">Bastidores · Deck 3D Offline</p>
+    <h2 id="tech-title">Como esta apresentação foi feita</h2>
    </div>
-   <button type="button" id="tech-close" aria-label="Close technology stack panel">✕</button>
+   <button type="button" id="tech-close" aria-label="Fechar painel de tecnologias">✕</button>
   </div>
   <div class="tech-body">
-   <p class="tech-intro">A 100% offline, single-file HTML presentation engine combining real-time 3D WebGL scenes, optional Blender GLB assets, custom shaders, and a complete 2D Plan B fallback.</p>
+   <p class="tech-intro">Apresentação 100% offline em arquivo único combinando cenas 3D em WebGL, shaders customizados e um Plano B 2D acessível com alto contraste e navegação por teclado.</p>
    <section class="tech-group">
-    <h3>3D Engine &amp; Shaders</h3>
+    <h3>Motor 3D &amp; Shaders</h3>
     <ul>
-     <li><strong>Three.js + WebGL2</strong><span>Real-time 3D scenes with studio IBL (<code>PMREMGenerator</code> / <code>RoomEnvironment</code>), PBR materials, and contact shadows.</span></li>
-     <li><strong>GLSL Shaders &amp; Post-processing</strong><span><code>EffectComposer</code> + <code>UnrealBloomPass</code> on dark scenes, plus custom GLSL transition wipes and world-space portal clip shaders.</span></li>
-     <li><strong>2× CanvasTexture</strong><span>Crisp Retina-resolution cards and labels rendered directly inside 3D space.</span></li>
+     <li><strong>Three.js + WebGL2</strong><span>Cenas 3D em tempo real com iluminação PBR (<code>RoomEnvironment</code>), sombras de contato e piso refletivo.</span></li>
+     <li><strong>GLSL + Pós-processamento</strong><span><code>EffectComposer</code> + <code>UnrealBloomPass</code> em cenas escuras e shader de portal em espaço de mundo.</span></li>
+     <li><strong>CanvasTexture 2×</strong><span>Cartões de vidro renderizados em alta definição dentro do espaço 3D.</span></li>
     </ul>
    </section>
    <section class="tech-group">
-    <h3>3D Modeling &amp; Motion</h3>
+    <h3>Acessibilidade &amp; Coreografia</h3>
     <ul>
-     <li><strong>Blender + Python (bpy) → glTF/GLB</strong><span>Optional procedural hero models exported compactly (<code>&lt; 250 KB</code>) and inlined by Vite.</span></li>
-     <li><strong>GSAP 3 + Custom Engine</strong><span>Step-by-step timelines synchronized to speaker clicks, fixed 16:9 stage (<code>1600×900</code>), and automatic 2D Plan B (<code>?nogl</code> / key <code>E</code>).</span></li>
+     <li><strong>Plano B 2D (tecla E / ?nogl)</strong><span>Alterna instantaneamente para cartões 2D de alto contraste, respeitando <code>prefers-reduced-motion</code> e foco de teclado.</span></li>
+     <li><strong>GSAP 3 + KaTeX + Fontsource</strong><span>Timelines sincronizadas aos cliques do apresentador e fontes/fórmulas embutidas sem CDN externo.</span></li>
     </ul>
    </section>
    <section class="tech-group">
-    <h3>Typography, Build &amp; QA</h3>
+    <h3>Build &amp; QA</h3>
     <ul>
-     <li><strong>Fontsource + KaTeX</strong><span>Self-hosted offline fonts (<code>Space Grotesk</code>, <code>Inter</code>, <code>JetBrains Mono</code>) and math rendering with zero CDN dependencies.</span></li>
-     <li><strong>Vite + vite-plugin-singlefile</strong><span>Bundles code, CSS, fonts, and <code>.glb</code> models into a single self-contained <code>dist/index.html</code>.</span></li>
-     <li><strong>Playwright (Chromium)</strong><span>Automated PDF export, thumbnail generation, and WebGL + <code>--nogl</code> QA verification.</span></li>
+     <li><strong>Vite + vite-plugin-singlefile</strong><span>Empacota todo o deck em um único <code>dist/index.html</code> offline.</span></li>
+     <li><strong>Playwright (Chromium)</strong><span>Exportação automática para <code>apresentacao.pdf</code>, miniaturas e QA em modos WebGL e 2D.</span></li>
     </ul>
    </section>
   </div>
  </aside>
- <header><p>Interactive 3D Deck · Template</p><h1>Your Presentation Title</h1></header>
+ <header><p>Interação Humano-Computador · Tópico Especial (IHC 2025)</p><h1>Acessibilidade em Plataformas de IA Generativa</h1></header>
  <div id="frame"></div>
- <nav aria-label="Presentation controls">
-  <div><button type="button" id="lb-prev" aria-label="Previous">←</button><output id="lb-count"></output><button type="button" id="lb-next" aria-label="Next">→</button></div>
-  <div><a href="apresentacao.pdf" download="presentation.pdf" target="_blank">↓ Download PDF</a><button type="button" id="lb-modo" aria-pressed="false">View in 2D</button><button type="button" id="lb-full" class="main">⤢ Fullscreen</button></div>
+ <nav aria-label="Controles da apresentação">
+  <div><button type="button" id="lb-prev" aria-label="Slide anterior">←</button><output id="lb-count"></output><button type="button" id="lb-next" aria-label="Próximo slide">→</button></div>
+  <div><a href="apresentacao.pdf" download="acessibilidade-ia-generativa-ihc.pdf" target="_blank">↓ Baixar PDF</a><button type="button" id="lb-modo" aria-pressed="false">Ver em 2D</button><button type="button" id="lb-full" class="main">⤢ Tela cheia</button></div>
  </nav>
- <p id="girar-dica">Rotate your phone for a larger view.</p>
+ <p id="girar-dica">Gire o celular para ampliar a visualização.</p>
  <div id="thumbs"></div>
 </div>
-<button type="button" id="sair" aria-label="Exit fullscreen">✕</button>
+<button type="button" id="sair" aria-label="Sair da tela cheia">✕</button>
 
 <div id="stage">
- <!-- Slide 1: Light editorial cover with PBR 3D centerpiece -->
- <section class="slide" id="cover" data-max="1" data-t="0:30" data-notes="Welcome everyone. [click] This is a single-file offline 3D presentation template with WebGL scenes, GSAP choreography, and a full 2D fallback.">
+ <!-- Slide 1: Capa (Antone · 0:30) -->
+ <section class="slide" id="cover" data-max="1" data-t="0:30" data-notes="[Antone] Olá a todos! Hoje apresentamos nosso tópico especial de Interação Humano-Computador: Acessibilidade em Plataformas de IA Generativa. [clique] Nosso grupo é composto por Antone Bilheri Salbego, Rafael da Silva Moral, Rodrigo Pfeiffer da Silva e Victor Bittencourt da Silva, tomando como referência o artigo de De Souza, Silveira e Monteiro publicado no IHC 2025.">
   <div class="hero-wrap">
    <div class="tt">
-    <div class="kick">Interactive 3D Deck · Starter Template</div>
-    <h1>Hybrid <em>editorial &amp; 3D</em> presentations in a single offline file</h1>
-    <p class="hero-meta"><b>Author Name</b> · Institution or Event · 2026</p>
+    <div class="kick">Interação Humano-Computador · Tópico Especial</div>
+    <h1>Acessibilidade em Plataformas de <em>IA Generativa</em></h1>
+    <p class="cover-sub">Análise Comparativa entre Ferramentas Populares · De Souza, Silveira &amp; Monteiro (IHC 2025)</p>
+    <div class="authors-grid" aria-label="Integrantes do grupo">
+     <div class="author-pill">Antone Bilheri Salbego</div>
+     <div class="author-pill">Rafael da Silva Moral</div>
+     <div class="author-pill">Rodrigo Pfeiffer da Silva</div>
+     <div class="author-pill">Victor Bittencourt da Silva</div>
+    </div>
    </div>
    <div class="hero-visual" aria-hidden="true">
-    <div class="plan-b-badge"><span>3D</span><small>2D Plan B active</small></div>
+    <div class="plan-b-badge"><span>POUR</span><small>WCAG 2.2 · Plano B 2D</small></div>
    </div>
   </div>
  </section>
 
- <!-- Slide 2: Dark fullscreen 3D cinematic scene with UnrealBloomPass -->
- <section class="slide" id="scene" data-sec="Architecture" data-transition="wipe" data-max="2" data-fim3d="1" data-t="0:45" data-notes="Here is a fullscreen dark 3D scene with bloom lighting. [click] On click, the card crosses the portal and transforms in world space via a custom GLSL shader. [click] Press E or use ?nogl at any time to reveal the clean 2D fallback.">
-  <div class="kick">Cinematic 3D Scene</div>
-  <h2>Fullscreen WebGL with <span class="teal">real-time shader</span> transformations.</h2>
-  <div class="grid two plan-b-only" style="margin-top:34px">
-   <div class="card"><h3>Input Stage</h3><p>Raw payload enters the local boundary before any remote call.</p></div>
-   <div class="card"><h3>Transformed Output</h3><p>World-space portal shader swaps card state cleanly; in 2D mode, both states remain legible.</p></div>
+ <!-- Slide 2: O Tema e a Relação com IHC (Antone · 0:50) -->
+ <section class="slide" id="tema-ihc" data-sec="Tema &amp; IHC" data-transition="wipe" data-t="0:50" data-notes="[Antone] Antes de entrar nos dados do artigo, vale conectar o tema diretamente ao que estudamos ao longo do semestre em IHC. [clique] Na disciplina, vimos que qualidade em uso vai muito além da estética: envolve usabilidade, acessibilidade e inclusão digital, estruturadas na Web pelas diretrizes WCAG 2.2 e seus quatro princípios POUR — Perceptível, Operável, Compreensível e Robusto, tendo o nível AA como alvo prático. [clique] Também estudamos métodos de avaliação de interfaces: o artigo aplica inspeção automatizada como linha de base replicável, reconhecendo que ela complementa — e não substitui — a avaliação manual e com usuários reais.">
+  <div class="kick">Tema &amp; Conexão com o Semestre</div>
+  <h2>Por que acessibilidade em IA generativa é um problema central de <em>IHC</em>?</h2>
+  <p class="lead">O artigo traduz conceitos centrais da disciplina — diretrizes de acessibilidade, qualidade em uso e avaliação de interfaces — para a geração atual de assistentes conversacionais.</p>
+  <div class="grid two" style="margin-top:16px">
+   <div class="card accent-teal" data-s="1">
+    <span class="chip">Diretrizes WCAG 2.2 (W3C / WAI)</span>
+    <h3>Princípios POUR · Alvo prático: Nível AA</h3>
+    <ul>
+     <li><b>Perceptível:</b> contraste mínimo de 4,5:1 e conteúdo identificável sem depender de um único sentido.</li>
+     <li><b>Operável:</b> navegação plena por teclado, ordem lógica e foco visível em todo controle.</li>
+     <li><b>Compreensível:</b> links e feedbacks claros, sem rótulos genéricos.</li>
+     <li><b>Robusto:</b> HTML semântico e ARIA compatíveis com leitores de tela.</li>
+    </ul>
+   </div>
+   <div class="card accent-blue" data-s="2">
+    <span class="chip blue">Avaliação em IHC</span>
+    <h3>Inspeção automatizada vs. testes com usuários</h3>
+    <ul>
+     <li><b>Inspeção automatizada:</b> rápida, objetiva e replicável para medir o "nível mínimo" de conformidade.</li>
+     <li><b>Limitação conhecida:</b> não captura sozinha a experiência real com tecnologias assistivas.</li>
+     <li><b>Papel em IHC:</b> funciona como barreira inicial contra regressões, preparando o terreno para testes manuais e com pessoas com deficiência.</li>
+    </ul>
+   </div>
   </div>
  </section>
 
- <!-- Slide 3: Light editorial slide with step reveals and KaTeX -->
- <section class="slide" id="content" data-sec="Methodology" data-transition="wipe" data-t="0:45" data-notes="Editorial slides alternate with dark 3D scenes to keep dense information crisp. [click] Cards reveal step by step using data-s attributes. [click] Offline KaTeX renders equations sharply without external CDNs.">
-  <div class="kick">Editorial Layout &amp; Math</div>
-  <h2>Crisp typography, step reveals, and offline equations.</h2>
-  <div class="grid two" style="margin-top:26px">
-   <div class="card" data-s="1">
-    <h3>Step-by-step choreography</h3>
-    <p>Add <code>data-s="1"</code>, <code>data-s="2"</code> to any element for automatic GSAP step reveals, or register a custom Three.js scene in <code>src/slides/index.js</code>.</p>
+ <!-- Slide 3: Contexto e Problema — Cena 3D Escura (Antone · 0:55) -->
+ <section class="slide" id="contexto" data-sec="Contexto" data-transition="wipe" data-max="2" data-t="0:55" data-notes="[Antone] Qual é o problema que motiva o estudo? Plataformas como ChatGPT, Microsoft Copilot, Google Gemini e Claude tornaram-se ferramentas cotidianas para estudo, trabalho e criação. [clique] Apesar dessa adoção massiva, poucos estudos verificam se essas interfaces atendem à WCAG. [clique] Ao cruzar o portal da inspeção, a literatura revela barreiras graves: Acosta-Vargas et al. (2024) encontraram problemas significativos em 50 aplicações de IA; Sarangam (2024) mostrou que a maioria dos chatbots ainda carece de suporte nativo a leitores de tela; e estudos clássicos como Vigo et al. (2013) e Brajnik (2009) alertam para os limites dos verificadores automáticos. Passo agora para o Rafael apresentar o objetivo e o método.">
+  <div class="kick">Contexto &amp; Problema</div>
+  <h2>Adoção global massiva, mas <span class="teal">barreiras persistentes</span> para pessoas com deficiência.</h2>
+  <div class="cine-caption">
+   <span><b>Lacuna da literatura:</b> poucas auditorias atualizadas comparam as interfaces públicas de IA frente à WCAG 2.2.</span>
+   <span>Acosta-Vargas (2024) · Sarangam (2024) · Vigo (2013)</span>
+  </div>
+  <div class="grid two plan-b-only" style="margin-top:26px">
+   <div class="card accent-blue">
+    <span class="chip blue">Cenário Atual</span>
+    <h3>Interfaces de IA no cotidiano</h3>
+    <ul>
+     <li>Uso massivo de ChatGPT, Copilot, Gemini e Claude em tarefas acadêmicas, profissionais e criativas.</li>
+     <li>Alta sofisticação tecnológica gera a falsa impressão de inclusão automática.</li>
+    </ul>
    </div>
-   <div class="fbox" data-s="2">
-    <h3>Offline KaTeX formula</h3>
-    <div class="fm" data-display="true" data-katex="\text{Macro-F1} = \frac{1}{|C|} \sum_{c \in C} \frac{2 P_c R_c}{P_c + R_c}">Macro-F1</div>
-    <p class="leg">Fonts and KaTeX CSS are bundled directly into <code>dist/index.html</code>.</p>
+   <div class="card accent-red">
+    <span class="chip red">Problema Identificado</span>
+    <h3>Evidências prévias de exclusão</h3>
+    <ul>
+     <li><b>Acosta-Vargas et al. (2024):</b> problemas significativos de acessibilidade em 50 aplicações de IA.</li>
+     <li><b>Sarangam (2024):</b> chatbots generativos sem compatibilidade nativa com leitores de tela.</li>
+     <li><b>Vigo et al. (2013) &amp; Brajnik (2009):</b> cautela ao interpretar verificadores automáticos.</li>
+    </ul>
    </div>
   </div>
  </section>
 
- <!-- Backup slide -->
- <section class="slide" data-backup id="bk-refs" data-t="0:00" data-notes="Backup slides appear after the main deck (B1, B2...) for Q&amp;A.">
-  <div class="kick">Backup · Q&amp;A</div>
-  <h2>Supporting references and appendix</h2>
-  <div class="card" style="margin-top:24px">
-   <h3>Keyboard shortcuts</h3>
-   <p><b>→ / Space</b> advance · <b>←</b> back · <b>F</b> fullscreen · <b>E</b> toggle 2D/3D · <b>N</b> speaker notes · <b>T</b> full script · <b>?</b> help.</p>
+ <!-- Slide 4: Objetivo do Trabalho (Rafael · 0:45) -->
+ <section class="slide" id="objetivo" data-sec="Objetivo" data-transition="wipe" data-t="0:45" data-notes="[Rafael] Obrigado, Antone! Diante desse cenário, qual foi o objetivo central do artigo de De Souza, Silveira e Monteiro? [clique] O objetivo principal foi analisar comparativamente a acessibilidade das interfaces web iniciais — o primeiro ponto de contato do usuário — das quatro plataformas líderes de IA generativa: ChatGPT, Microsoft Copilot, Google Gemini e Claude, frente às diretrizes WCAG 2.1 e 2.2. [clique] Como objetivos específicos, o estudo buscou quantificar conformidades e violações, mapear a distribuição das falhas por princípio POUR e nível de severidade, e propor boas práticas objetivas de front-end para orientar desenvolvedores.">
+  <div class="kick">Objetivo do Trabalho</div>
+  <h2>Auditar as 4 plataformas líderes e propor <em>boas práticas</em> de inclusão.</h2>
+  <div class="grid asymmetric" style="margin-top:22px">
+   <div class="card accent-teal" data-s="1">
+    <span class="chip">Objetivo Geral</span>
+    <h3>Análise comparativa nas páginas iniciais públicas</h3>
+    <p style="margin-top:8px">Avaliar a aderência às recomendações <b>WCAG 2.1 e 2.2</b> no primeiro ponto de contato web das quatro ferramentas mais populares de IA generativa:</p>
+    <div class="authors-grid" style="margin-top:18px;max-width:none">
+     <div class="author-pill">ChatGPT (OpenAI)</div>
+     <div class="author-pill">Microsoft Copilot</div>
+     <div class="author-pill">Google Gemini</div>
+     <div class="author-pill">Claude (Anthropic)</div>
+    </div>
+   </div>
+   <div class="card accent-amb" data-s="2">
+    <span class="chip amb">Entregas do Estudo</span>
+    <h3>O que o artigo busca responder</h3>
+    <ul>
+     <li>Qual o <b>nível mínimo</b> de conformidade automática de cada plataforma?</li>
+     <li>Quais <b>princípios POUR</b> e níveis de <b>severidade</b> concentram mais falhas?</li>
+     <li>Quais <b>ajustes imediatos</b> de front-end eliminam a maioria das barreiras?</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <!-- Slide 5: Método — Cena 3D Escura (Rafael · 1:25) -->
+ <section class="slide" id="metodo" data-sec="Método" data-transition="wipe" data-max="2" data-t="1:25" data-notes="[Rafael] Para garantir replicabilidade no curto prazo, os autores definiram um protocolo de avaliação automatizada realizado em 8 de junho de 2025. As páginas iniciais públicas dos quatro serviços foram abertas no Google Chrome 125, em desktop e zoom padrão de 100%. [clique] Cada interface foi auditada com a extensão Accessibility Insights for Web versão 2.46, que executa internamente o motor axe-core 4.10 — rodando 35 testes baseados na WCAG 2.2. [clique] Quatro métricas foram registradas: número absoluto de falhas, taxa de conformidade (testes aprovados divididos pelo total executado), distribuição pelos quatro princípios POUR e classificação de severidade do axe-core (crítica, grave, moderada ou leve). Como não houve participantes humanos e apenas páginas públicas foram analisadas, o estudo ficou isento de comitê de ética. Agora o Rodrigo apresenta os resultados.">
+  <div class="kick">Metodologia · 8 de junho de 2025</div>
+  <h2>Pipeline automatizado com <span class="teal">axe-core 4.10</span> sobre 35 regras WCAG 2.2.</h2>
+  <div class="cine-caption">
+   <span><b>Cuidados éticos:</b> análise exclusiva de páginas públicas, sem participantes humanos ou dados pessoais (isento de CEP).</span>
+   <span>Chrome 125 · Desktop · 100%</span>
+  </div>
+  <div class="grid three plan-b-only" style="margin-top:26px">
+   <div class="card accent-blue">
+    <span class="chip blue">1. Recorte &amp; Ambiente</span>
+    <h3>Páginas iniciais públicas</h3>
+    <ul>
+     <li>ChatGPT, Copilot, Gemini e Claude.</li>
+     <li>Google Chrome 125, desktop, zoom 100%.</li>
+     <li>Coleta padronizada em 08/06/2025.</li>
+    </ul>
+   </div>
+   <div class="card accent-teal">
+    <span class="chip">2. Ferramenta</span>
+    <h3>Validação automatizada</h3>
+    <ul>
+     <li>Accessibility Insights for Web (v. 2.46).</li>
+     <li>Motor interno <b>axe-core 4.10</b>.</li>
+     <li>35 verificações baseadas na WCAG 2.2.</li>
+    </ul>
+   </div>
+   <div class="card accent-amb">
+    <span class="chip amb">3. Quatro Métricas</span>
+    <h3>Critérios de comparação</h3>
+    <ul>
+     <li>Nº absoluto de falhas por página.</li>
+     <li>Taxa de conformidade (aprovados / total).</li>
+     <li>Princípios POUR + severidade axe-core.</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <!-- Slide 6: Principais Resultados Quantitativos (Rodrigo · 1:05) -->
+ <section class="slide" id="resultados" data-sec="Resultados" data-transition="wipe" data-t="1:05" data-notes="[Rodrigo] Obrigado, Rafael! Vamos aos principais resultados quantitativos das 118 verificações geradas nas quatro plataformas. [clique] Na Tabela 1, o Google Gemini obteve o melhor desempenho, com 92% de conformidade (24 aprovações e apenas 2 falhas). Em seguida vêm o Microsoft Copilot com 79% (27 de 34; 7 falhas) e o Claude com 77% (24 de 31; 7 falhas). O ChatGPT teve o maior número de falhas — 8 em 32 testes — ficando com 75%. [clique] Porém, o dado mais marcante está na severidade: 100% das plataformas apresentaram pelo menos uma violação crítica. No geral, 13% das falhas foram críticas, 54% graves e 33% moderadas — e 63% se concentraram nos princípios Perceptível e Operável.">
+  <div class="kick">Principais Resultados · Tabela 1 do Artigo</div>
+  <h2>Gemini lidera com <em>92%</em>, mas <em>todas</em> apresentaram falhas críticas.</h2>
+  <div class="grid asymmetric" style="margin-top:18px;align-items:start">
+   <div data-s="1">
+    <table class="data-table" aria-label="Resultados das verificações automáticas por plataforma">
+     <thead>
+      <tr>
+       <th>Plataforma</th>
+       <th>Aprovados</th>
+       <th>Falhas</th>
+       <th>Total</th>
+       <th>Conformidade</th>
+      </tr>
+     </thead>
+     <tbody>
+      <tr class="is-best">
+       <td>Google Gemini</td>
+       <td>24</td>
+       <td>2</td>
+       <td>26</td>
+       <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:92%"></div></div><span class="bar-val">92%</span></div></td>
+      </tr>
+      <tr>
+       <td>Microsoft Copilot</td>
+       <td>27</td>
+       <td>7</td>
+       <td>34</td>
+       <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill mid" style="width:79%"></div></div><span class="bar-val">79%</span></div></td>
+      </tr>
+      <tr>
+       <td>Claude</td>
+       <td>24</td>
+       <td>7</td>
+       <td>31</td>
+       <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill warn" style="width:77%"></div></div><span class="bar-val">77%</span></div></td>
+      </tr>
+      <tr class="is-worst">
+       <td>ChatGPT</td>
+       <td>24</td>
+       <td>8</td>
+       <td>32</td>
+       <td><div class="bar-cell"><div class="bar-track"><div class="bar-fill bad" style="width:75%"></div></div><span class="bar-val">75%</span></div></td>
+      </tr>
+     </tbody>
+    </table>
+    <div class="fbox" style="margin-top:16px;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:20px">
+     <span class="leg" style="font-weight:600">Métrica do estudo (118 verificações totais):</span>
+     <div class="fm" style="margin:0;font-size:22px" data-katex="\text{Conformidade} = \frac{\text{Testes aprovados}}{\text{Total analisado}} \times 100\%">Conformidade = Aprovados / Total × 100%</div>
+    </div>
+   </div>
+   <div class="kpi-stack" data-s="2">
+    <div class="kpi is-red">
+     <strong>100% (4/4)</strong>
+     <span>das plataformas exibiram pelo menos <b>1 violação crítica</b>.</span>
+    </div>
+    <div class="kpi is-amb">
+     <strong>13% · 54% · 33%</strong>
+     <span>distribuição por severidade: <b>críticas</b>, <b>graves</b> e <b>moderadas</b>.</span>
+    </div>
+    <div class="kpi">
+     <strong>~63% POUR</strong>
+     <span>das falhas concentradas em <b>Perceptível</b> (contraste) e <b>Operável</b> (teclado/foco).</span>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <!-- Slide 7: Discussão & Exemplos Reais de Violações (Rodrigo · 1:20) -->
+ <section class="slide" id="violacoes" data-sec="Discussão" data-transition="wipe" data-t="1:20" data-notes="[Rodrigo] Mas o que essas violações significam na prática para quem usa a interface? [clique] No nível crítico, pela WCAG 2.1.1 de teclado, controles essenciais como #upload-file-btn e #system-hint-button no ChatGPT simplesmente não são alcançáveis via tecla Tab, além de controles feitos com div sem semântica de botão. [clique] No princípio Perceptível, o artigo destaca um padrão recorrente: o token de cinza claro #8F8F8F usado na barra lateral do ChatGPT, nos contadores do Copilot e nos rodapés do Gemini. Aqui na tela vemos exatamente o problema: razões de 3,07:1 em Chats e 3,23:1 em texto secundário, abaixo do mínimo de 4,5:1 do nível AA. [clique] Já nas falhas graves e moderadas, aparecem saltos de foco (focus-guard 28 para 1), botões sem nome acessível (button-name), aria-expanded em div sem papel compatível e links genéricos como Learn more. Isso mostra que bibliotecas e design tokens comuns propagam barreiras de forma sistemática. Passo para o Victor.">
+  <div class="kick">Discussão · Anatomia das Violações Reais</div>
+  <h2>Dois padrões recorrentes unem todas as plataformas: <em>contraste</em> e <em>semântica</em>.</h2>
+  <div class="grid three" style="margin-top:18px;align-items:stretch">
+   <div class="card accent-red" data-s="1">
+    <span class="chip red">Crítica · WCAG 2.1.1</span>
+    <h3>Teclado bloqueado</h3>
+    <ul>
+     <li>Controles inalcançáveis via <code>Tab</code>: <code>#upload-file-btn</code> e <code>#system-hint-button</code>.</li>
+     <li>Ações em <code>&lt;div&gt;</code> sem semântica de botão impedem uso sem mouse.</li>
+     <li><b>Impacto:</b> impede tarefas centrais (anexar arquivo, acionar dicas).</li>
+    </ul>
+   </div>
+   <div class="card accent-amb" data-s="2">
+    <span class="chip amb">Grave · WCAG 1.4.3</span>
+    <h3>Contraste insuficiente</h3>
+    <p style="font-size:18px;margin-top:4px">Token <code>#8F8F8F</code> recorrente no ChatGPT, Copilot e Gemini (<code>"Chats" = 3,07:1</code> · secundário <code>3,23:1</code>).</p>
+    <div class="contrast-demo">
+     <div class="swatch">
+      <div class="sample-bad">Chats · 3,07:1</div>
+      <small>✗ #8F8F8F — abaixo de 4,5:1</small>
+     </div>
+     <div class="swatch">
+      <div class="sample-good">Chats · 8,8:1</div>
+      <small>✓ #4A4A4A — conforme AA/AAA</small>
+     </div>
+    </div>
+   </div>
+   <div class="card accent-blue" data-s="3">
+    <span class="chip blue">Grave / Mod. · 2.4.3 &amp; 4.1.2</span>
+    <h3>Foco, rótulos e ARIA</h3>
+    <ul>
+     <li><b>Ordem do foco:</b> tabulação salta (<code>focus-guard 28 → 1</code>).</li>
+     <li><b>Nome acessível:</b> ícones sem <code>button-name</code> programático.</li>
+     <li><b>ARIA &amp; links:</b> <code>aria-expanded</code> em <code>&lt;div&gt;</code> e links genéricos (<code>"Learn more"</code>).</li>
+    </ul>
+   </div>
+  </div>
+  <div class="callout" style="margin-top:20px">
+   Discussão central: até o Gemini (92%) repetiu falhas de contraste e rotulagem — sinal de que <b>design tokens e bibliotecas compartilhadas</b> propagam barreiras sistemicamente.
+  </div>
+ </section>
+
+ <!-- Slide 8: Recomendações Imediatas — Cena 3D Escura (Victor · 0:50) -->
+ <section class="slide" id="recomendacoes" data-sec="Recomendações" data-transition="wipe" data-max="2" data-t="0:50" data-notes="[Victor] Obrigado, Rodrigo! A boa notícia trazida pelo artigo é que a maioria dessas barreiras não exige reescrever o back-end nem os modelos de IA. [clique] Elas estão concentradas na camada de front-end: contraste de texto, ícones sem rótulo e elementos não focáveis. [clique] Ao aplicar três intervenções simples — ajustar o token de cinza para no mínimo 4,5:1, garantir aria-label ou texto visível em todo botão e ícone, e corrigir a ordem de tabulação com foco visível e tabindex 0 — elimina-se a maior parte das violações críticas e graves sem refatoração extensa.">
+  <div class="kick">Recomendações Imediatas · Camada de Front-end</div>
+  <h2>Três ajustes simples eliminam a <span class="teal">maioria das violações</span> sem refatorar o sistema.</h2>
+  <div class="cine-caption">
+   <span><b>Baixo custo de correção:</b> ajustes restritos ao HTML/CSS/ARIA resolvem a maior parte das falhas críticas e graves.</span>
+   <span>Seção 3.1 · Recomendações imediatas</span>
+  </div>
+  <div class="grid three plan-b-only" style="margin-top:26px">
+   <div class="card accent-teal">
+    <span class="chip">1. Contraste ≥ 4,5:1</span>
+    <h3>Corrigir tokens cromáticos</h3>
+    <p style="font-size:19px">Substituir o cinza claro (<code>#8F8F8F</code>) dos textos secundários por cor com contraste mínimo de 4,5:1 (WCAG AA).</p>
+   </div>
+   <div class="card accent-blue">
+    <span class="chip blue">2. Rotulagem Acessível</span>
+    <h3>Nomear ícones e botões</h3>
+    <p style="font-size:19px">Garantir <code>aria-label</code> ou texto visível em todos os botões, menus e controles iconográficos.</p>
+   </div>
+   <div class="card accent-amb">
+    <span class="chip amb">3. Navegação por Teclado</span>
+    <h3>Foco e ordem lógica</h3>
+    <p style="font-size:19px">Corrigir sequência de tabulação, usar botões nativos e atribuir foco visível e <code>tabindex="0"</code> aos controles.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- Slide 9: Considerações Finais e Próximos Passos (Victor · 0:40) -->
+ <section class="slide" id="conclusao" data-sec="Conclusão" data-transition="wipe" data-t="0:40" data-notes="[Victor] Chegando às considerações finais do artigo: [clique] Primeiro, sistemas altamente tecnológicos não garantem, por si só, interfaces inclusivas — todas as plataformas líderes violaram critérios básicos da WCAG. A correção é viável no front-end e integrar verificadores automáticos ao ciclo de desenvolvimento evita regressões. [clique] Segundo, os autores apontam três frentes para trabalhos futuros: testes assistivos manuais com leitores de tela (NVDA, JAWS, VoiceOver e TalkBack) em fluxos reais, ampliação do escopo para áreas autenticadas, modais e apps móveis, e cobertura de novos critérios da WCAG 2.2 como foco não encoberto, alvo mínimo e autenticação acessível.">
+  <div class="kick">Considerações Finais</div>
+  <h2>Alta tecnologia não garante <em>inclusão automática</em> — mas o caminho é claro.</h2>
+  <div class="grid two" style="margin-top:18px">
+   <div class="card accent-teal" data-s="1">
+    <span class="chip">Síntese do Estudo</span>
+    <h3>Conclusões principais</h3>
+    <ul>
+     <li>Mesmo plataformas de ponta mantêm barreiras de contraste e teclado que restringem o acesso de pessoas com deficiência.</li>
+     <li>A maioria das correções exige apenas <b>ajustes de front-end</b>, sem alterar a lógica de aplicação.</li>
+     <li>Integrar <b>auditorias automatizadas ao fluxo de desenvolvimento</b> previne regressões desde as primeiras iterações.</li>
+    </ul>
+   </div>
+   <div class="card accent-blue" data-s="2">
+    <span class="chip blue">Próximos Passos do Artigo</span>
+    <h3>Agenda de pesquisa futura</h3>
+    <ul>
+     <li><b>Testes assistivos manuais:</b> keyboard-only e leitores de tela (NVDA, JAWS, VoiceOver, TalkBack) em fluxos de login, chat e upload.</li>
+     <li><b>Escopo ampliado:</b> páginas autenticadas, estados dinâmicos (modais, toasts), mobile web e apps nativos.</li>
+     <li><b>WCAG 2.2 específicos:</b> 2.4.11/12 (foco visível), 2.5.7 (arrastar), 2.5.8 (alvo mínimo), 3.3.7 e 3.3.8 (autenticação).</li>
+    </ul>
+   </div>
+  </div>
+ </section>
+
+ <!-- Slide 10: Lições Aprendidas (Victor · 0:30) -->
+ <section class="slide" id="licoes" data-sec="Lições Aprendidas" data-transition="wipe" data-t="0:30" data-notes="[Victor] Por fim, quais lições aprendidas nosso grupo leva deste trabalho para a prática de IHC e engenharia de software? [clique] Primeira: acessibilidade precisa entrar no projeto desde o primeiro protótipo — corrigir contraste, foco e semântica no início custa muito menos do que remediar depois. Segunda: design tokens acessíveis multiplicam inclusão em toda a interface, assim como um único token mal calibrado multiplica falhas. [clique] Terceira: ferramentas automáticas como o axe-core são um piso indispensável, mas nunca o teto — testar sem mouse e com leitores de tela é o que revela barreiras reais de interação.">
+  <div class="kick">Lições Aprendidas pelo Grupo</div>
+  <h2>O que levamos deste estudo para a prática de <em>IHC</em>.</h2>
+  <div class="grid three" style="margin-top:22px">
+   <div class="card accent-teal" data-s="1">
+    <span class="chip">Lição 01</span>
+    <h3>Acessibilidade desde o início</h3>
+    <p style="font-size:19px;margin-top:8px">HTML semântico (<code>&lt;button&gt;</code> em vez de <code>&lt;div&gt;</code>), foco visível e rótulos claros evitam bloqueios críticos sem custo arquitetural.</p>
+   </div>
+   <div class="card accent-amb" data-s="1">
+    <span class="chip amb">Lição 02</span>
+    <h3>Tokens amplificam escolhas</h3>
+    <p style="font-size:19px;margin-top:8px">Um único tom de cinza abaixo de 4,5:1 (<code>#8F8F8F</code>) se replica em menus, contadores e rodapés — validar o design system protege o produto inteiro.</p>
+   </div>
+   <div class="card accent-blue" data-s="2">
+    <span class="chip blue">Lição 03</span>
+    <h3>Automação é piso, não teto</h3>
+    <p style="font-size:19px;margin-top:8px">Auditoria automática no CI captura regressões rápido, mas precisa ser combinada com navegação só por teclado e testes com usuários reais.</p>
+   </div>
+  </div>
+ </section>
+
+ <!-- Slide 11: Referência ABNT & Encerramento (Victor · 0:10) -->
+ <section class="slide" id="referencias" data-sec="Referências" data-transition="wipe" data-t="0:10" data-notes="[Victor] Aqui está a referência principal em formato ABNT, acompanhada das obras-chave citadas no estudo. Muito obrigado pela atenção — ficamos à disposição para perguntas!">
+  <div class="kick">Referência Principal · Formato ABNT</div>
+  <h2>Referências &amp; Encerramento</h2>
+  <div class="abnt-box" style="margin-top:12px">
+   <span class="chip">Artigo de Referência (IHC 2025)</span>
+   <p>DE SOUZA, Arthur Diniz; SILVEIRA, Erica de Castro; MONTEIRO, Ingrid Teixeira. Acessibilidade em Plataformas de IA Generativa: Uma Análise Comparativa entre Ferramentas Populares. In: PÔSTERES E DEMONSTRAÇÕES - SIMPÓSIO BRASILEIRO SOBRE FATORES HUMANOS EM SISTEMAS COMPUTACIONAIS (IHC), 24., 2025, Belo Horizonte/MG. <b>Anais [...]</b>. Porto Alegre: Sociedade Brasileira de Computação, 2025. p. 170–174. DOI: https://doi.org/10.5753/ihc_estendido.2025.13268.</p>
+  </div>
+  <div class="refs-mini">
+   <p><b>ACOSTA-VARGAS, P. G. et al.</b> Web accessibility evaluation of fifty AI applications: Empirical findings and challenges. <i>IJHCI</i>, 2024.</p>
+   <p><b>SARANGAM, R.</b> Screen-reader compatibility in generative chatbots: An exploratory study. <i>ACM Web Conference</i>, 2024.</p>
+   <p><b>VIGO, M.; BROWN, J.; CONWAY, V.</b> Benchmarking web accessibility evaluation tools. <i>W4A '13</i>, ACM, 2013.</p>
+   <p><b>W3C.</b> Web Content Accessibility Guidelines (WCAG) 2.2. 2023. · <b>DEQUE.</b> axe-core 4.10, 2025.</p>
+  </div>
+  <div class="authors-grid" style="margin-top:24px;max-width:none;grid-template-columns:repeat(4,1fr)">
+   <div class="author-pill">Antone Bilheri Salbego</div>
+   <div class="author-pill">Rafael da Silva Moral</div>
+   <div class="author-pill">Rodrigo Pfeiffer da Silva</div>
+   <div class="author-pill">Victor Bittencourt da Silva</div>
+  </div>
+ </section>
+
+ <!-- Backup Slide: Guia Rápido WCAG 2.2 -->
+ <section class="slide" data-backup id="bk-wcag" data-t="0:00" data-notes="Slide de apoio para perguntas sobre os critérios específicos da WCAG 2.2 mencionados no artigo.">
+  <div class="kick">Backup · Perguntas &amp; Respostas</div>
+  <h2>Critérios WCAG 2.2 citados no estudo</h2>
+  <div class="grid two" style="margin-top:20px">
+   <div class="card accent-red">
+    <span class="chip red">Violações observadas na auditoria</span>
+    <ul>
+     <li><b>1.4.3 (Contraste — AA):</b> mínimo 4,5:1 para texto normal (falhou com <code>#8F8F8F</code>).</li>
+     <li><b>2.1.1 (Teclado — A):</b> toda funcionalidade operável via teclado sem exigir mouse.</li>
+     <li><b>2.4.3 (Ordem do foco — A):</b> sequência de tabulação preserva sentido e operabilidade.</li>
+     <li><b>4.1.2 (Nome, Papel, Valor — A):</b> botões e estados ARIA expostos corretamente a leitores de tela.</li>
+    </ul>
+   </div>
+   <div class="card accent-teal">
+    <span class="chip">Critérios WCAG 2.2 para trabalhos futuros</span>
+    <ul>
+     <li><b>2.4.11 / 2.4.12:</b> foco visível e não encoberto por barras fixas ou modais.</li>
+     <li><b>2.5.7 (Movimentos de arrastar):</b> alternativa de clique único para gestos de arraste.</li>
+     <li><b>2.5.8 (Tamanho do alvo):</b> alvo clicável mínimo de 24×24 px CSS.</li>
+     <li><b>3.3.7 / 3.3.8:</b> evitar entrada redundante e garantir autenticação acessível.</li>
+    </ul>
+   </div>
   </div>
  </section>
 
  <div id="wipe"></div>
  <div id="sec"></div>
  <div id="bar"></div>
- <div id="foot"><span id="fl">Interactive 3D Deck Template</span><span id="pg"></span></div>
+ <div id="foot"><span id="fl">IHC · Acessibilidade em Plataformas de IA Generativa</span><span id="pg"></span></div>
  <div id="notes"></div>
  <div id="jump"></div>
  <div id="toast"></div>
@@ -144,15 +473,15 @@ body.ready #loading{opacity:0;pointer-events:none}
  <div id="script"></div>
  <div id="help">
   <div class="box">
-   <h3>Keyboard Shortcuts</h3>
-   <div><span>→ / Space</span><b>Next step / slide</b></div>
-   <div><span>← / Backspace</span><b>Previous</b></div>
-   <div><span>F</span><b>Fullscreen</b></div>
-   <div><span>E</span><b>Toggle WebGL / 2D Plan B</b></div>
-   <div><span>N / T</span><b>Speaker notes / Full script</b></div>
-   <div><span>R</span><b>Replay current slide</b></div>
-   <div><span>M</span><b>Toggle subtle sound</b></div>
-   <div><span>0–9 + Enter</span><b>Jump to slide number</b></div>
+   <h3>Atalhos de Teclado</h3>
+   <div><span>→ / Espaço</span><b>Próximo passo / slide</b></div>
+   <div><span>← / Backspace</span><b>Voltar</b></div>
+   <div><span>F</span><b>Tela cheia</b></div>
+   <div><span>E</span><b>Alternar 3D WebGL / Plano B 2D</b></div>
+   <div><span>N / T</span><b>Notas do apresentador / Roteiro completo</b></div>
+   <div><span>R</span><b>Reproduzir slide atual</b></div>
+   <div><span>M</span><b>Ligar/desligar som sutil</b></div>
+   <div><span>0–9 + Enter</span><b>Ir para o slide</b></div>
   </div>
  </div>
 </div>

@@ -1000,3 +1000,349 @@ body.lobby #stage {
     transition: none;
   }
 }
+
+/* ==========================================================================
+   IHC Deck — Editorial Components, Tables, Contrast Demo & Dark Captions
+   ========================================================================== */
+.grid.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.grid.four {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.grid.asymmetric {
+  grid-template-columns: 1.32fr 0.68fr;
+}
+
+.lead {
+  font-size: 23px;
+  line-height: 1.48;
+  color: var(--mute);
+  max-width: 1180px;
+  margin-top: -8px;
+  margin-bottom: 22px;
+}
+
+.authors-grid {
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  max-width: 760px;
+}
+
+.author-pill {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border: 1.5px solid #dfd8ca;
+  border-radius: 12px;
+  padding: 10px 14px;
+  font: 600 18px/1.2 var(--B);
+  color: var(--ink);
+}
+
+.author-pill::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex: none;
+}
+
+.cover-sub {
+  margin-top: 18px;
+  font: 500 18px/1.4 var(--M);
+  color: var(--mute);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  font: 700 13px/1 var(--M);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--teal2);
+  color: #075449;
+  margin-bottom: 12px;
+}
+
+.chip.red {
+  background: var(--red2);
+  color: #8c2817;
+}
+
+.chip.amb {
+  background: var(--amb2);
+  color: #704900;
+}
+
+.chip.blue {
+  background: var(--blue2);
+  color: #1c4166;
+}
+
+.card ul {
+  list-style: none;
+  display: grid;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.card ul li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 19px;
+  line-height: 1.42;
+}
+
+.card ul li::before {
+  content: '▸';
+  position: absolute;
+  left: 0;
+  color: var(--teal);
+  font-weight: 700;
+}
+
+.card.accent-teal {
+  border-top: 4px solid var(--teal);
+}
+
+.card.accent-red {
+  border-top: 4px solid var(--red);
+}
+
+.card.accent-amb {
+  border-top: 4px solid var(--amb);
+}
+
+.card.accent-blue {
+  border-top: 4px solid var(--blue);
+}
+
+.kpi-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.kpi {
+  background: var(--card);
+  border: 1.5px solid #dfd8ca;
+  border-radius: 16px;
+  padding: 18px 22px;
+}
+
+.kpi strong {
+  display: block;
+  font: 700 40px/1.05 var(--H);
+  color: var(--teal);
+  letter-spacing: -0.02em;
+}
+
+.kpi.is-red strong {
+  color: var(--red);
+}
+
+.kpi.is-amb strong {
+  color: var(--amb);
+}
+
+.kpi span {
+  display: block;
+  margin-top: 6px;
+  font: 500 17px/1.35 var(--B);
+  color: var(--mute);
+}
+
+/* Results table + inline bars */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--card);
+  border: 1.5px solid #dfd8ca;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(17, 14, 9, 0.05);
+}
+
+.data-table th {
+  text-align: left;
+  padding: 16px 18px;
+  background: #ece6d8;
+  font: 700 14px/1 var(--M);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mute);
+  border-bottom: 1.5px solid #d9d1c0;
+}
+
+.data-table td {
+  padding: 16px 18px;
+  font: 500 20px/1.25 var(--B);
+  border-bottom: 1px solid #ebe5d8;
+}
+
+.data-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.data-table tr.is-best td:first-child {
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.data-table tr.is-worst td:first-child {
+  font-weight: 700;
+  color: var(--red);
+}
+
+.bar-cell {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bar-track {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  background: #e6e0d2;
+  overflow: hidden;
+  min-width: 140px;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--teal);
+}
+
+.bar-fill.mid {
+  background: var(--blue);
+}
+
+.bar-fill.warn {
+  background: var(--amb);
+}
+
+.bar-fill.bad {
+  background: var(--red);
+}
+
+.bar-val {
+  font: 700 19px/1 var(--M);
+  min-width: 54px;
+  text-align: right;
+}
+
+/* Live Contrast Demo (WCAG 1.4.3) */
+.contrast-demo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.swatch {
+  background: #ffffff;
+  border: 1.5px solid #d9d1c0;
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.swatch .sample-bad {
+  color: #8f8f8f;
+  font: 600 20px/1.3 var(--B);
+}
+
+.swatch .sample-good {
+  color: #4a4a4a;
+  font: 600 20px/1.3 var(--B);
+}
+
+.swatch small {
+  display: block;
+  margin-top: 6px;
+  font: 600 13px/1.3 var(--M);
+  color: var(--mute);
+}
+
+/* ABNT reference block */
+.abnt-box {
+  background: var(--card);
+  border: 1.5px solid #dfd8ca;
+  border-left: 6px solid var(--teal);
+  border-radius: 16px;
+  padding: 24px 28px;
+  box-shadow: 0 8px 24px rgba(17, 14, 9, 0.05);
+}
+
+.abnt-box p {
+  font: 400 21px/1.55 var(--B);
+  color: var(--ink);
+}
+
+.refs-mini {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 24px;
+  margin-top: 16px;
+}
+
+.refs-mini p {
+  font: 400 15px/1.45 var(--B);
+  color: var(--mute);
+}
+
+/* Subtle bottom caption for dark fullscreen 3D scenes */
+.cine-caption {
+  position: absolute;
+  left: 100px;
+  right: 100px;
+  bottom: 72px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 12px 20px;
+  border-radius: 12px;
+  background: rgba(11, 15, 20, 0.78);
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  color: #e6eef8;
+  font: 500 17px/1.35 var(--B);
+  backdrop-filter: blur(8px);
+}
+
+.cine-caption b {
+  color: #6ff0dc;
+  font-weight: 700;
+}
+
+body.no-gl .cine-caption {
+  display: none;
+}
+
+/* Subtle emphasis box */
+.callout {
+  margin-top: 18px;
+  padding: 16px 22px;
+  border-radius: 14px;
+  background: var(--teal2);
+  border: 1.5px solid #9fd4c9;
+  font: 600 19px/1.4 var(--B);
+  color: #06443b;
+}
+
+.callout.is-red {
+  background: var(--red2);
+  border-color: #e3afa3;
+  color: #7c2314;
+}
