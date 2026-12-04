@@ -655,17 +655,7 @@ body.no-gl #stage > .slide.xr .cine-caption {
 .xr-real figcaption {
   font: 500 16px/1.35 var(--M);
   color: #c4c4dc;
-}
-.xr-composer {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px;
-  border: 2px solid #6a6d98;
-  border-radius: 99px;
-  font: 600 18px var(--M);
-}
-.xr-composer i {
+}.xr-composer i {
   width: 42px;
   height: 42px;
   display: grid;
@@ -675,11 +665,7 @@ body.no-gl #stage > .slide.xr .cine-caption {
   font-size: 24px;
   outline: 3px dashed #ff8a7e;
   outline-offset: 2px;
-}
-.xr-composer span {
-  flex: 1;
-}
-.xr-composer b {
+}.xr-composer b {
   color: #ff8a7e;
   padding-right: 8px;
 }
@@ -888,4 +874,14 @@ body.no-gl #stage > .slide.xr .xr-fixes > div {
 .xr-reports img {
   width: 100%;
   height: 34px;
+}
+.xr-excerpt {
+  width: 100%;
+  border-radius: 10px;
+}
+.xr-shot figcaption b.no {
+  color: #ff8a7e;
+}
+.xr-shot figcaption b.ok {
+  color: #c6f24e;
 }
