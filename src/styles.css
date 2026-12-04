@@ -102,6 +102,11 @@ h1 {
   max-width: 960px;
 }
 
+h1,
+h2 {
+  text-wrap: balance;
+}
+
 h2 {
   font: 700 44px/1.14 var(--H);
   letter-spacing: -0.02em;
@@ -361,7 +366,7 @@ body.dark-slide:not(.no-gl) #foot {
   display: flex;
   justify-content: space-between;
   font: 500 14px var(--M);
-  color: var(--soft);
+  color: var(--mute);
   pointer-events: none;
 }
 
@@ -1345,4 +1350,26 @@ body.no-gl .cine-caption {
   background: var(--red2);
   border-color: #e3afa3;
   color: #7c2314;
+}
+
+/* Light editorial slides: projection-size type so cards use the lower half of the stage */
+:is(#tema-ihc, #objetivo, #violacoes, #conclusao, #licoes, #bk-wcag, .plan-b-only) {
+  & .card {
+    padding: 34px 34px 38px;
+  }
+  & h3 {
+    font-size: 28px;
+    margin-bottom: 14px;
+  }
+  & .card ul {
+    gap: 16px;
+  }
+  & .card ul li,
+  & .card p {
+    font-size: 22px;
+    line-height: 1.48;
+  }
+  & .chip {
+    font-size: 14px;
+  }
 }
