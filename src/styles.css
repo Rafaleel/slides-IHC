@@ -321,10 +321,8 @@ body.dark-slide:not(.no-gl) #foot {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 8px;
-  margin-left: -4px;
-  box-shadow: 0 0 40px 10px rgba(255, 214, 0, 0.6);
-  background: #ffd600;
+  width: 4px;
+  background: var(--teal);
   opacity: 0;
   z-index: 20;
   pointer-events: none;

@@ -426,7 +426,9 @@ export function initDeck(customBuilders = {}) {
           // entre slides claros (a visão plana dos pipelines) a varredura também é clara
           const paper = [prevSlide, nextSlide].some((s) => s.dataset.flat === '1');
           // next to an X-ray slide the #wipe beam is the whole transition: no GL band over it
-          if (![prevSlide, nextSlide].some((s) => s.classList.contains('xr'))) {
+          const xray = [prevSlide, nextSlide].some((s) => s.classList.contains('xr'));
+          wipeLine.classList.toggle('xr', xray);
+          if (!xray) {
             attachTransitionGL(tr, { mode: 'wipe', dir, duration: d, ...(paper && { colorA: 0x9fcfc5, colorB: 0xfffdf8 }) });
           }
           tr.fromTo(

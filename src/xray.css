@@ -40,6 +40,13 @@ body.dark-css #bar {
   background: #ffd600;
 }
 
+#wipe.xr {
+  width: 8px;
+  margin-left: -4px;
+  background: #ffd600;
+  box-shadow: 0 0 40px 10px rgba(255, 214, 0, 0.6);
+}
+
 /* shared chat mock */
 .xr-ui {
   position: relative;
@@ -420,10 +427,16 @@ body.lobby #lobby :is(button, nav a):not(#tech-drawer *) {
   background: #171929;
   border-color: #3a3d63;
 }
+body.lobby #lobby :is(button, nav a):not(#tech-drawer *):hover {
+  border-color: #b9a2ff;
+}
 body.lobby #lobby button.main:not(#tech-drawer *) {
   background: #ffd600;
   border-color: #ffd600;
   color: #0a0b14;
+}
+body.lobby #lobby button.main:not(#tech-drawer *):hover {
+  border-color: #fff;
 }
 body.lobby #lobby #thumbs button[aria-current='true'] {
   border: 3px solid #ffd600;
