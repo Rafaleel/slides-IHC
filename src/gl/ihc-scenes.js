@@ -260,8 +260,8 @@ export function buildMetodoGL(slide) {
         tone: 'blue',
         rows: [
           { key: 'PÁGINAS', value: 'ChatGPT · Copilot', tone: 'blue' },
-          { key: '', value: 'Gemini · Claude', tone: 'blue' },
-          { key: 'NAVEG.', value: 'Chrome 125 · 100%', tone: 'muted' },
+          { key: 'INICIAIS', value: 'Gemini · Claude', tone: 'blue' },
+          { key: 'AMBIENTE', value: 'Chrome 125 · 100%', tone: 'muted' },
         ],
       },
     });
