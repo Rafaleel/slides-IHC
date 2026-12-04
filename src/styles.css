@@ -321,8 +321,10 @@ body.dark-slide:not(.no-gl) #foot {
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 4px;
-  background: var(--teal);
+  width: 8px;
+  margin-left: -4px;
+  box-shadow: 0 0 40px 10px rgba(255, 214, 0, 0.6);
+  background: #ffd600;
   opacity: 0;
   z-index: 20;
   pointer-events: none;
@@ -1353,7 +1355,7 @@ body.no-gl .cine-caption {
 }
 
 /* Light editorial slides: projection-size type so cards use the lower half of the stage */
-:is(#tema-ihc, #objetivo, #violacoes, #conclusao, #licoes, #bk-wcag, .plan-b-only) {
+:is(#objetivo, #violacoes, #conclusao, #licoes, #bk-wcag, .plan-b-only) {
   & .card {
     padding: 34px 34px 38px;
   }

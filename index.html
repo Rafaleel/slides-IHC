@@ -81,57 +81,70 @@ body.ready #loading{opacity:0;pointer-events:none}
 
 <div id="stage">
  <!-- Slide 1: Capa (Antone · 0:30) -->
- <section class="slide" id="cover" data-max="1" data-t="0:30" data-notes="[Antone] Olá a todos! Hoje apresentamos nosso tópico especial de Interação Humano-Computador: Acessibilidade em Plataformas de IA Generativa. [clique] Nosso grupo é composto por Antone Bilheri Salbego, Rafael da Silva Moral, Rodrigo Pfeiffer da Silva e Victor Bittencourt da Silva, tomando como referência o artigo de De Souza, Silveira e Monteiro publicado no IHC 2025.">
-  <div class="hero-wrap">
-   <div class="tt">
-    <div class="kick">Interação Humano-Computador · Tópico Especial</div>
-    <h1>Acessibilidade em Plataformas de <em>IA Generativa</em></h1>
-    <p class="cover-sub">Análise Comparativa entre Ferramentas Populares · De Souza, Silveira &amp; Monteiro (IHC 2025)</p>
-    <div class="authors-grid" aria-label="Integrantes do grupo">
-     <div class="author-pill">Antone Bilheri Salbego</div>
-     <div class="author-pill">Rafael da Silva Moral</div>
-     <div class="author-pill">Rodrigo Pfeiffer da Silva</div>
-     <div class="author-pill">Victor Bittencourt da Silva</div>
+ <section class="slide tema-escuro xr" id="cover" data-max="1" data-t="0:30" data-notes="[Antone] Olá a todos! Hoje apresentamos nosso tópico especial de Interação Humano-Computador: Acessibilidade em Plataformas de IA Generativa. [clique] Nosso grupo é composto por Antone Bilheri Salbego, Rafael da Silva Moral, Rodrigo Pfeiffer da Silva e Victor Bittencourt da Silva, tomando como referência o artigo de De Souza, Silveira e Monteiro publicado no IHC 2025.">
+  <div class="kick">Interação Humano-Computador · Tópico Especial</div>
+  <h1>Acessibilidade em<br>Plataformas de <mark>IA Generativa</mark></h1>
+  <p class="cover-sub">Análise Comparativa entre Ferramentas Populares · De Souza, Silveira &amp; Monteiro (IHC 2025)</p>
+  <div class="xr-team" data-s="1" aria-label="Integrantes do grupo">
+   <span>Antone Bilheri Salbego</span><span>Rafael da Silva Moral</span><span>Rodrigo Pfeiffer da Silva</span><span>Victor Bittencourt da Silva</span>
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+   <div class="plan-b-badge"><span>POUR</span><small>WCAG 2.2 · Plano B 2D</small></div>
+  </div>
+  <div class="xr-compare" aria-hidden="true">
+    <div class="xr-ui bad">
+     <span class="xr-tag">como pode chegar · #8F8F8F · 3,07:1</span>
+     <div class="xr-msg me">Como anexo um arquivo?</div>
+     <div class="xr-msg">Use o botão ao lado do campo de texto.</div>
+     <div class="xr-input"><i>＋</i><span>Pergunte algo…</span><b>➤</b></div>
     </div>
-   </div>
-   <div class="hero-visual" aria-hidden="true">
-    <div class="plan-b-badge"><span>POUR</span><small>WCAG 2.2 · Plano B 2D</small></div>
-   </div>
+    <div class="xr-ui good">
+     <span class="xr-tag">como deveria · 4,5:1 ou mais</span>
+     <div class="xr-msg me">Como anexo um arquivo?</div>
+     <div class="xr-msg">Use o botão ao lado do campo de texto.</div>
+     <div class="xr-input"><i>＋</i><span>Pergunte algo…</span><b>➤</b></div>
+    </div>
+    <div class="xr-beam"></div>
+   <small>exemplo ilustrativo</small>
   </div>
  </section>
 
  <!-- Slide 2: O Tema e a Relação com IHC (Antone · 0:50) -->
- <section class="slide" id="tema-ihc" data-sec="Tema &amp; IHC" data-transition="wipe" data-t="0:50" data-notes="[Antone] Antes de entrar nos dados do artigo, vale conectar o tema diretamente ao que estudamos ao longo do semestre em IHC. [clique] Na disciplina, vimos que qualidade em uso vai muito além da estética: envolve usabilidade, acessibilidade e inclusão digital, estruturadas na Web pelas diretrizes WCAG 2.2 e seus quatro princípios POUR — Perceptível, Operável, Compreensível e Robusto, tendo o nível AA como alvo prático. [clique] Também estudamos métodos de avaliação de interfaces: o artigo aplica inspeção automatizada como linha de base replicável, reconhecendo que ela complementa — e não substitui — a avaliação manual e com usuários reais.">
+ <section class="slide tema-escuro xr" id="tema-ihc" data-sec="Tema &amp; IHC" data-transition="wipe" data-t="0:50" data-notes="[Antone] Antes de entrar nos dados do artigo, vale conectar o tema diretamente ao que estudamos ao longo do semestre em IHC. [clique] Na disciplina, vimos que qualidade em uso vai muito além da estética: envolve usabilidade, acessibilidade e inclusão digital, estruturadas na Web pelas diretrizes WCAG 2.2 e seus quatro princípios POUR — Perceptível, Operável, Compreensível e Robusto, tendo o nível AA como alvo prático. [clique] Também estudamos métodos de avaliação de interfaces: o artigo aplica inspeção automatizada como linha de base replicável, reconhecendo que ela complementa — e não substitui — a avaliação manual e com usuários reais.">
   <div class="kick">Tema &amp; Conexão com o Semestre</div>
   <h2>Por que acessibilidade em IA generativa é um problema central de <em>IHC</em>?</h2>
   <p class="lead">O artigo traduz conceitos centrais da disciplina — diretrizes de acessibilidade, qualidade em uso e avaliação de interfaces — para a geração atual de assistentes conversacionais.</p>
-  <div class="grid two" style="margin-top:16px">
-   <div class="card accent-teal" data-s="1">
-    <span class="chip">Diretrizes WCAG 2.2 (W3C / WAI)</span>
-    <h3>Princípios POUR · Alvo prático: Nível AA</h3>
-    <ul>
-     <li><b>Perceptível:</b> contraste mínimo de 4,5:1 e conteúdo identificável sem depender de um único sentido.</li>
-     <li><b>Operável:</b> navegação plena por teclado, ordem lógica e foco visível em todo controle.</li>
-     <li><b>Compreensível:</b> links e feedbacks claros, sem rótulos genéricos.</li>
-     <li><b>Robusto:</b> HTML semântico e ARIA compatíveis com leitores de tela.</li>
-    </ul>
+  <div class="xr-map">
+   <div class="xr-call k0" data-s="1"><s>P</s><p><b>Perceptível:</b> contraste mínimo de 4,5:1 e conteúdo identificável sem depender de um único sentido.</p></div>
+   <div class="xr-call k1" data-s="1"><s>O</s><p><b>Operável:</b> navegação plena por teclado, ordem lógica e foco visível em todo controle.</p></div>
+   <div class="xr-call k2" data-s="1"><s>U</s><p><b>Compreensível:</b> links e feedbacks claros, sem rótulos genéricos.</p></div>
+   <div class="xr-call k3" data-s="1"><s>R</s><p><b>Robusto:</b> HTML semântico e ARIA compatíveis com leitores de tela.</p></div>
+   <div class="xr-ui good center">
+    <div class="xr-head" data-s="1"><small>Diretrizes WCAG 2.2 (W3C / WAI)</small><strong>Princípios POUR · Alvo prático: Nível AA</strong></div>
+    <div class="xr-msg me">Resuma este PDF</div>
+    <div class="xr-msg">Aqui está o resumo. <u>Saiba mais</u></div>
+    <div class="xr-input"><i>＋</i><span>Pergunte algo…</span><b>➤</b></div>
+    <span class="xr-example">interface ilustrativa</span>
    </div>
-   <div class="card accent-blue" data-s="2">
-    <span class="chip blue">Avaliação em IHC</span>
-    <h3>Inspeção automatizada vs. testes com usuários</h3>
-    <ul>
-     <li><b>Inspeção automatizada:</b> rápida, objetiva e replicável para medir o "nível mínimo" de conformidade.</li>
-     <li><b>Limitação conhecida:</b> não captura sozinha a experiência real com tecnologias assistivas.</li>
-     <li><b>Papel em IHC:</b> funciona como barreira inicial contra regressões, preparando o terreno para testes manuais e com pessoas com deficiência.</li>
-    </ul>
-   </div>
+  </div>
+  <div class="xr-eval" data-s="2">
+   <h3><small>Avaliação em IHC</small>Inspeção automatizada vs. testes com usuários</h3>
+   <ul>
+    <li><b>Inspeção automatizada:</b> rápida, objetiva e replicável para medir o "nível mínimo" de conformidade.</li>
+    <li><b>Limitação conhecida:</b> não captura sozinha a experiência real com tecnologias assistivas.</li>
+    <li><b>Papel em IHC:</b> funciona como barreira inicial contra regressões, preparando o terreno para testes manuais e com pessoas com deficiência.</li>
+   </ul>
   </div>
  </section>
 
  <!-- Slide 3: Contexto e Problema — Cena 3D Escura (Antone · 0:55) -->
- <section class="slide" id="contexto" data-sec="Contexto" data-transition="wipe" data-max="2" data-t="0:55" data-notes="[Antone] Qual é o problema que motiva o estudo? Plataformas como ChatGPT, Microsoft Copilot, Google Gemini e Claude tornaram-se ferramentas cotidianas para estudo, trabalho e criação. [clique] Apesar dessa adoção massiva, poucos estudos verificam se essas interfaces atendem à WCAG. [clique] Ao cruzar o portal da inspeção, a literatura revela barreiras graves: Acosta-Vargas et al. (2024) encontraram problemas significativos em 50 aplicações de IA; Sarangam (2024) mostrou que a maioria dos chatbots ainda carece de suporte nativo a leitores de tela; e estudos clássicos como Vigo et al. (2013) e Brajnik (2009) alertam para os limites dos verificadores automáticos. Passo agora para o Rafael apresentar o objetivo e o método.">
+ <section class="slide tema-escuro xr" id="contexto" data-sec="Contexto" data-transition="wipe" data-max="2" data-t="0:55" data-notes="[Antone] Qual é o problema que motiva o estudo? Plataformas como ChatGPT, Microsoft Copilot, Google Gemini e Claude tornaram-se ferramentas cotidianas para estudo, trabalho e criação. [clique] Apesar dessa adoção massiva, poucos estudos verificam se essas interfaces atendem à WCAG. [clique] Quando o feixe da inspeção passa, a literatura revela barreiras graves: Acosta-Vargas et al. (2024) encontraram problemas significativos em 50 aplicações de IA; Sarangam (2024) mostrou que a maioria dos chatbots ainda carece de suporte nativo a leitores de tela; e estudos clássicos como Vigo et al. (2013) e Brajnik (2009) alertam para os limites dos verificadores automáticos. Passo agora para o Rafael apresentar o objetivo e o método.">
   <div class="kick">Contexto &amp; Problema</div>
   <h2>Adoção global massiva, mas <span class="teal">barreiras persistentes</span> para pessoas com deficiência.</h2>
+  <p class="xr-line xr-gl">Uso massivo em tarefas acadêmicas, profissionais e criativas. <b>Alta tecnologia = inclusiva?</b></p>
+  <div class="xr-plats xr-gl"><div><strong>ChatGPT</strong><span class="xr-q">? WCAG 2.2</span></div><div><strong>Copilot</strong><span class="xr-q">? WCAG 2.2</span></div><div><strong>Gemini</strong><span class="xr-q">? WCAG 2.2</span></div><div><strong>Claude</strong><span class="xr-q">? WCAG 2.2</span></div></div>
+  <div class="xr-beam xr-gl xr-scan" aria-hidden="true"></div>
+  <ul class="xr-finds xr-gl"><li><b>Acosta-Vargas et al. (2024)</b>problemas significativos de acessibilidade em 50 aplicações de IA.</li><li><b>Sarangam (2024)</b>chatbots generativos sem compatibilidade nativa com leitores de tela.</li><li><b>Vigo et al. (2013) &amp; Brajnik (2009)</b>cautela ao interpretar verificadores automáticos.</li></ul>
   <div class="cine-caption">
    <span><b>Lacuna da literatura:</b> poucas auditorias atualizadas comparam as interfaces públicas de IA frente à WCAG 2.2.</span>
    <span>Acosta-Vargas (2024) · Sarangam (2024) · Vigo (2013)</span>

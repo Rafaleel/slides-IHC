@@ -1,11 +1,11 @@
 // Custom 3D WebGL scenes for the IHC presentation:
 // 1. cover         — Light studio PBR centerpiece (universal-access figure in 4 POUR rings)
-// 2. contexto      — Dark cinematic portal: Generative AI UI -> Real Accessibility Barriers
+// 2. contexto      — X-ray: four chat windows under audit, scanner beam reveals barriers
 // 3. metodo        — Dark cinematic audit pipeline: 4 Platforms -> axe-core 4.10 -> 4 Metrics
 // 4. recomendacoes — Dark cinematic portal: Front-end Violations -> WCAG AA Compliant
 import gsap from 'gsap';
 import * as THREE from 'three';
-import { createGLStage, createContactShadow, loadModel, PALETTE } from './core.js';
+import { createGLStage, loadModel, PALETTE } from './core.js';
 import { applyCamera, CINE_STAGE, createCineSet, createFlow, createGlassCard, moveCamera, tintModel } from './cine.js';
 import figureUrl from '../assets/models/access-figure.glb?url';
 import chatUrl from '../assets/models/chat-window.glb?url';
@@ -14,14 +14,14 @@ import labelUrl from '../assets/models/fix-label.glb?url';
 import tabUrl from '../assets/models/fix-tab.glb?url';
 
 /** Blender prop whose `Accent*` materials blend from one color to another: `mix(k)`, k in 0..1. */
-function heroProp(parent, url, from, to = from) {
+function heroProp(parent, url, from, to = from, boost = 1) {
   const group = new THREE.Group();
   parent.add(group);
   const a = new THREE.Color(from);
   const b = new THREE.Color(to);
   let accents = [];
   loadModel(url, (model) => {
-    accents = tintModel(model, from);
+    accents = tintModel(model, from, { boost });
     group.add(model);
   });
   const mix = (k) => {
@@ -38,11 +38,11 @@ export function buildCoverGL(slide) {
   const tl = gsap.timeline({ paused: true });
   const gl = createGLStage(slide, {
     cls: 'cover-gl',
-    width: 620,
-    height: 620,
+    width: 380,
+    height: 340,
     fov: 32,
     alpha: true,
-    theme: 'light',
+    theme: 'dark',
   });
 
   const state = { spin: 0 };
@@ -57,14 +57,14 @@ export function buildCoverGL(slide) {
     const root = new THREE.Group();
     gl.scene.add(root);
 
-    const core = heroProp(root, figureUrl, PALETTE.teal).group;
+    const core = heroProp(root, figureUrl, 0xb9a2ff).group;
     core.scale.setScalar(1.12);
 
     const ringSpecs = [
-      { r: 1.44, tube: 0.036, color: PALETTE.teal, rx: 0.95, ry: 0.15, rz: 0.0, speed: 0.36 },
-      { r: 1.72, tube: 0.032, color: PALETTE.blue, rx: 1.38, ry: -0.45, rz: 0.25, speed: -0.28 },
-      { r: 1.98, tube: 0.028, color: PALETTE.amb, rx: 0.62, ry: 0.72, rz: -0.35, speed: 0.22 },
-      { r: 2.22, tube: 0.024, color: PALETTE.ink, rx: 1.15, ry: -0.82, rz: 0.52, speed: -0.18 },
+      { r: 1.44, tube: 0.036, color: 0xc6f24e, rx: 0.95, ry: 0.15, rz: 0.0, speed: 0.36 },
+      { r: 1.72, tube: 0.032, color: 0x8e72f0, rx: 1.38, ry: -0.45, rz: 0.25, speed: -0.28 },
+      { r: 1.98, tube: 0.028, color: 0xffd600, rx: 0.62, ry: 0.72, rz: -0.35, speed: 0.22 },
+      { r: 2.22, tube: 0.024, color: 0xff8a7e, rx: 1.15, ry: -0.82, rz: 0.52, speed: -0.18 },
     ];
 
     const rings = ringSpecs.map((spec) => {
@@ -83,10 +83,6 @@ export function buildCoverGL(slide) {
       return { grp, speed: spec.speed };
     });
 
-    const shadow = createContactShadow(1.75);
-    shadow.position.y = -2.1;
-    gl.scene.add(shadow);
-
     gl.setUpdate((elapsed) => {
       const t = elapsed * 0.65;
       // one full turn on entry, then a sway: the figure is flat and must stay readable
@@ -99,110 +95,47 @@ export function buildCoverGL(slide) {
   }
 
   tl.fromTo(state, { spin: 0 }, { spin: 1, duration: 1.3, ease: 'power2.out' }, 0.05);
+  tl.fromTo(slide.querySelectorAll('.xr-team span'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.12 }, 0.05);
   tl.addLabel('step-1', 1.35);
   return tl;
 }
 
-/** Slide 3 (contexto): dark fullscreen portal revealing real accessibility barriers in GenAI. */
+/** Slide 3 (contexto): four chat windows under audit; a scanner beam turns them into barriers. */
 export function buildContextoGL(slide) {
   const tl = gsap.timeline({ paused: true });
-  const gl = createGLStage(slide, {
-    ...CINE_STAGE,
-    cls: 'is-fullscreen',
-    width: 1600,
-    height: 900,
-  });
-
-  const WIDE = { px: 0, py: 3.4, pz: 13.0, tx: 0, ty: 2.35, tz: 0, roll: 0 };
-  const MID = { px: -0.9, py: 3.15, pz: 11.4, tx: -0.4, ty: 2.35, tz: 0, roll: 0 };
-  const CLOSE = { px: 2.2, py: 2.95, pz: 9.8, tx: 1.5, ty: 2.35, tz: 0, roll: 0 };
-  const cam = { ...WIDE };
-  const anim = { x: -4.2, pulse: 0 };
+  // 1 world unit = 100 stage px, so the windows line up with the HTML labels
+  const gl = createGLStage(slide, { cls: 'is-fullscreen', width: 1600, height: 900, fov: 30, alpha: true, theme: 'dark' });
+  const anim = { beam: 0 };
+  const q = (sel) => slide.querySelectorAll(sel);
 
   tl.addLabel('step-0', 0);
-  tl.set(anim, { x: -4.2, pulse: 0 }, 0);
-  moveCamera(tl, cam, WIDE, MID, 0.05, 0.9, { lift: 0.15 });
-  tl.addLabel('step-1', 1.0);
-  tl.to(anim, { x: 4.15, pulse: 1, duration: 1.9, ease: 'power2.inOut' }, 'step-1');
-  moveCamera(tl, cam, MID, CLOSE, tl.labels['step-1'], 1.9, { lift: 0.32, pull: 0.75 });
-  tl.addLabel('step-2', 3.0);
+  tl.fromTo(q('.xr-q, .cine-caption'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.07 }, 0.05);
+  tl.addLabel('step-1', 0.9);
+  tl.fromTo(q('.xr-scan'), { autoAlpha: 0, x: 0 }, { autoAlpha: 1, duration: 0.15 }, 'step-1');
+  tl.to(q('.xr-scan'), { x: 1420, duration: 1.4, ease: 'power1.inOut' }, 'step-1');
+  tl.to(anim, { beam: 1, duration: 1.4, ease: 'power1.inOut' }, 'step-1');
+  tl.to(q('.xr-scan'), { autoAlpha: 0, duration: 0.2 }, 'step-1+=1.4');
+  tl.fromTo(q('.xr-finds li'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.2 }, 'step-1+=0.5');
+  tl.addLabel('step-2', 2.65);
 
   if (gl) {
+    gl.camera.position.set(0, 0, 4.5 / Math.tan((15 * Math.PI) / 180));
+    gl.camera.lookAt(0, 0, 0);
     gsap.set(gl.root, { autoAlpha: 1 });
     tl.set(gl.root, { autoAlpha: 1 }, 0);
 
-    const set = createCineSet(gl, {
-      fade: 22,
-      beams: [
-        { x: -4.2, z: -2.4, color: 0x38bdf8, strength: 0.16 },
-        { x: 0, z: -2.2, color: 0x2dd4bf, strength: 0.22 },
-        { x: 4.2, z: -2.4, color: 0xff5a4e, strength: 0.18 },
-      ],
+    const windows = [267.5, 622.5, 977.5, 1332.5].map((px) => {
+      const prop = heroProp(gl.scene, chatUrl, 0x6d4fe0, 0xe8402a, 0.3);
+      prop.group.scale.setScalar(1.04);
+      return { prop, x: (px - 800) / 100 };
     });
-
-    const portalMat = new THREE.MeshStandardMaterial({
-      color: 0x2dd4bf,
-      emissive: 0x2dd4bf,
-      emissiveIntensity: 1.45,
-      roughness: 0.2,
-      metalness: 0.65,
-    });
-    const portal = new THREE.Mesh(new THREE.TorusGeometry(1.85, 0.07, 24, 96), portalMat);
-    portal.position.set(0, 2.2, 0);
-    gl.scene.add(portal);
-
-    const card = createGlassCard({
-      width: 4.1,
-      height: 2.15,
-      portalX: 0,
-      before: {
-        title: 'INTERFACES DE IA GENERATIVA',
-        tone: 'blue',
-        rows: [
-          { key: 'ADOÇÃO', value: 'uso global massivo', tone: 'blue' },
-          { key: 'ALVOS', value: 'ChatGPT · Copilot · Gemini · Claude', tone: 'muted' },
-          { key: 'MITO', value: 'alta tecnologia = inclusiva?', tone: 'amb' },
-        ],
-      },
-      after: {
-        title: 'BARREIRAS ENCONTRADAS (WCAG)',
-        tone: 'red',
-        rows: [
-          { key: '50 APPS', value: 'falhas críticas (Acosta-Vargas, 24)', tone: 'red' },
-          { key: 'LEITOR', value: 'sem suporte nativo (Sarangam, 24)', tone: 'red' },
-          { key: 'LIMITES', value: 'cautela na automação (Vigo, 13)', tone: 'amb' },
-        ],
-      },
-    });
-    card.group.position.set(-4.2, 2.2, 0.25);
-    gl.scene.add(card.group);
-
-    const flow = createFlow(
-      new THREE.CatmullRomCurve3([
-        new THREE.Vector3(-6.2, 2.2, -0.45),
-        new THREE.Vector3(0, 2.2, -0.2),
-        new THREE.Vector3(6.2, 2.2, -0.45),
-      ]),
-      0x2dd4bf,
-      { count: 84, size: 0.13, speed: 0.1 }
-    );
-    gl.scene.add(flow.points);
-
-    // behind the card path, so the card sweeps in front of it
-    const chat = heroProp(gl.scene, chatUrl, 0x2dd4bf, 0xff5a4e);
-    chat.group.scale.setScalar(1.08);
 
     gl.setUpdate((elapsed) => {
-      chat.mix(anim.pulse);
-      chat.group.position.set(0, 2.2 + Math.sin(elapsed * 1.1 + 1) * 0.05, -0.55);
-      chat.group.rotation.y = Math.sin(elapsed * 0.6) * 0.22;
-      set.update(elapsed);
-      flow.update(elapsed);
-      card.group.position.x = anim.x;
-      card.group.position.y = 2.2 + Math.sin(elapsed * 1.3) * 0.06;
-      portal.rotation.z = elapsed * 0.32;
-      portalMat.emissiveIntensity = 1.3 + 0.5 * anim.pulse;
-      applyCamera(gl.camera, cam, elapsed);
+      windows.forEach(({ prop, x }, i) => {
+        prop.mix(THREE.MathUtils.clamp(anim.beam * 4 - i, 0, 1));
+        prop.group.position.set(x - 0.06, 0.31 + Math.sin(elapsed * 1.1 + i * 1.6) * 0.04, 0);
+        prop.group.rotation.y = Math.sin(elapsed * 0.6 + i) * 0.2;
+      });
     });
   }
 

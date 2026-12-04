@@ -12,6 +12,7 @@ import '@fontsource/jetbrains-mono/600.css';
 import 'katex/dist/katex.min.css';
 
 import './styles.css';
+import './xray.css';
 import { renderAllKatex } from './katex-render.js';
 import { initDeck } from './engine.js';
 import { slideBuilders } from './slides/index.js';
