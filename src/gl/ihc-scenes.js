@@ -1,14 +1,39 @@
 // Custom 3D WebGL scenes for the IHC presentation:
-// 1. cover         — Light studio PBR centerpiece (POUR 4-ring emblem)
+// 1. cover         — Light studio PBR centerpiece (universal-access figure in 4 POUR rings)
 // 2. contexto      — Dark cinematic portal: Generative AI UI -> Real Accessibility Barriers
 // 3. metodo        — Dark cinematic audit pipeline: 4 Platforms -> axe-core 4.10 -> 4 Metrics
 // 4. recomendacoes — Dark cinematic portal: Front-end Violations -> WCAG AA Compliant
 import gsap from 'gsap';
 import * as THREE from 'three';
-import { createGLStage, createContactShadow, PALETTE } from './core.js';
-import { applyCamera, CINE_STAGE, createCineSet, createFlow, createGlassCard, moveCamera } from './cine.js';
+import { createGLStage, createContactShadow, loadModel, PALETTE } from './core.js';
+import { applyCamera, CINE_STAGE, createCineSet, createFlow, createGlassCard, moveCamera, tintModel } from './cine.js';
+import figureUrl from '../assets/models/access-figure.glb?url';
+import chatUrl from '../assets/models/chat-window.glb?url';
+import contrastUrl from '../assets/models/fix-contrast.glb?url';
+import labelUrl from '../assets/models/fix-label.glb?url';
+import tabUrl from '../assets/models/fix-tab.glb?url';
 
-/** Slide 1 (cover): bright studio PBR centerpiece with 4 POUR orbital rings. */
+/** Blender prop whose `Accent*` materials blend from one color to another: `mix(k)`, k in 0..1. */
+function heroProp(parent, url, from, to = from) {
+  const group = new THREE.Group();
+  parent.add(group);
+  const a = new THREE.Color(from);
+  const b = new THREE.Color(to);
+  let accents = [];
+  loadModel(url, (model) => {
+    accents = tintModel(model, from);
+    group.add(model);
+  });
+  const mix = (k) => {
+    for (const m of accents) {
+      m.color.copy(a).lerp(b, k);
+      if (m.emissive.r + m.emissive.g + m.emissive.b > 0) m.emissive.copy(m.color);
+    }
+  };
+  return { group, mix };
+}
+
+/** Slide 1 (cover): universal-access figure (Blender) inside 4 POUR orbital rings. */
 export function buildCoverGL(slide) {
   const tl = gsap.timeline({ paused: true });
   const gl = createGLStage(slide, {
@@ -32,15 +57,8 @@ export function buildCoverGL(slide) {
     const root = new THREE.Group();
     gl.scene.add(root);
 
-    const coreMat = new THREE.MeshPhysicalMaterial({
-      color: PALETTE.teal,
-      roughness: 0.16,
-      metalness: 0.22,
-      clearcoat: 0.92,
-      clearcoatRoughness: 0.1,
-    });
-    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.96, 1), coreMat);
-    root.add(core);
+    const core = heroProp(root, figureUrl, PALETTE.teal).group;
+    core.scale.setScalar(1.12);
 
     const ringSpecs = [
       { r: 1.44, tube: 0.036, color: PALETTE.teal, rx: 0.95, ry: 0.15, rz: 0.0, speed: 0.36 },
@@ -71,8 +89,8 @@ export function buildCoverGL(slide) {
 
     gl.setUpdate((elapsed) => {
       const t = elapsed * 0.65;
-      core.rotation.y = state.spin * 0.9 + t * 0.42;
-      core.rotation.x = Math.sin(t * 0.6) * 0.18;
+      // one full turn on entry, then a sway: the figure is flat and must stay readable
+      core.rotation.y = state.spin * Math.PI * 2 + Math.sin(t * 0.7) * 0.4;
       core.position.y = Math.sin(t) * 0.08;
       rings.forEach(({ grp, speed }, idx) => {
         grp.rotation.z = t * speed + state.spin * (idx % 2 === 0 ? 0.55 : -0.55);
@@ -170,7 +188,14 @@ export function buildContextoGL(slide) {
     );
     gl.scene.add(flow.points);
 
+    // behind the card path, so the card sweeps in front of it
+    const chat = heroProp(gl.scene, chatUrl, 0x2dd4bf, 0xff5a4e);
+    chat.group.scale.setScalar(1.08);
+
     gl.setUpdate((elapsed) => {
+      chat.mix(anim.pulse);
+      chat.group.position.set(0, 2.2 + Math.sin(elapsed * 1.1 + 1) * 0.05, -0.55);
+      chat.group.rotation.y = Math.sin(elapsed * 0.6) * 0.22;
       set.update(elapsed);
       flow.update(elapsed);
       card.group.position.x = anim.x;
@@ -196,7 +221,7 @@ export function buildMetodoGL(slide) {
 
   const LEFT = { px: -2.4, py: 3.1, pz: 11.4, tx: -1.8, ty: 2.25, tz: 0, roll: 0 };
   const CENTER = { px: 0.0, py: 3.25, pz: 12.2, tx: 0.0, ty: 2.25, tz: 0, roll: 0 };
-  const FULL = { px: 0.6, py: 3.35, pz: 13.4, tx: 0.2, ty: 2.25, tz: 0, roll: 0 };
+  const FULL = { px: 0.6, py: 3.3, pz: 12.5, tx: 0.15, ty: 2.25, tz: 0, roll: 0 };
   const cam = { ...LEFT };
   const anim = { midOp: 0, rightOp: 0, flow2: 0, scanSpin: 0 };
 
@@ -235,8 +260,8 @@ export function buildMetodoGL(slide) {
         tone: 'blue',
         rows: [
           { key: 'PÁGINAS', value: 'ChatGPT · Copilot', tone: 'blue' },
-          { key: 'INICIAIS', value: 'Gemini · Claude', tone: 'blue' },
-          { key: 'AMBIENTE', value: 'Chrome 125 · 100%', tone: 'muted' },
+          { key: '', value: 'Gemini · Claude', tone: 'blue' },
+          { key: 'NAVEG.', value: 'Chrome 125 · 100%', tone: 'muted' },
         ],
       },
     });
@@ -412,7 +437,19 @@ export function buildRecomendacoesGL(slide) {
     );
     gl.scene.add(flow.points);
 
+    // one prop per fix, in the card's row order: COR, RÓTULO, TECLADO
+    const fixes = [
+      { url: contrastUrl, x: 0, y: 2.92 },
+      { url: labelUrl, x: -0.7, y: 1.74 },
+      { url: tabUrl, x: 0.72, y: 1.74 },
+    ].map((f) => ({ ...f, prop: heroProp(gl.scene, f.url, 0xff5a4e, 0x2dd4bf) }));
+
     gl.setUpdate((elapsed) => {
+      fixes.forEach(({ prop, x, y }, i) => {
+        prop.mix(THREE.MathUtils.clamp(anim.pulse * 1.8 - i * 0.4, 0, 1));
+        prop.group.position.set(x, y + Math.sin(elapsed * 1.2 + i * 2) * 0.05, -0.45);
+        prop.group.rotation.y = Math.sin(elapsed * 0.7 + i) * 0.28;
+      });
       set.update(elapsed);
       flow.update(elapsed);
       card.group.position.x = anim.x;
