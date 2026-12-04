@@ -54,7 +54,7 @@ Every edit must preserve all required sections:
 | 2 | `tema-ihc` | Light editorial | Antone | 0:50 | 2 |
 | 3 | `contexto` | Dark, real captures + scanner | Antone | 0:55 | 2 |
 | 4 | `objetivo` | Light editorial | Rafael | 0:45 | 2 |
-| 5 | `metodo` | Dark fullscreen 3D | Rafael | 1:25 | 2 |
+| 5 | `metodo` | Dark, HTML pipeline | Rafael | 1:25 | 2 |
 | 6 | `resultados` | Light editorial + KaTeX | Rodrigo | 1:05 | 2 |
 | 7 | `violacoes` | Light editorial + contrast demo | Rodrigo | 1:20 | 3 |
 | 8 | `recomendacoes` | Dark fullscreen 3D | Victor | 0:50 | 2 |
