@@ -118,7 +118,7 @@ const STUDY_BY_ID = {
     qa: 'Deixe este slide aberto durante as perguntas; se a turma perguntar sobre critérios WCAG ou dados por plataforma, pule para os backups (slides 12 e 13).',
   },
   'bk-wcag': {
-    part: 'Backup 1 · Guia WCAG 2.2',
+    part: 'Guia WCAG 2.2',
     what: 'Cola rápida dos códigos WCAG 2.2 mencionados no artigo — à esquerda os que falharam na auditoria; à direita os previstos para trabalhos futuros.',
     why: 'Serve de apoio imediato se a professora ou algum colega perguntar o significado exato de um número como "2.1.1", "4.1.2" ou "2.5.8".',
     terms: [
@@ -127,7 +127,7 @@ const STUDY_BY_ID = {
     qa: 'Você não precisa decorar todos os códigos: basta saber que 1.4.3 é contraste, 2.1.1 é teclado, 2.4.3 é ordem do foco e 4.1.2 é nome/ARIA.',
   },
   'bk-evidencias': {
-    part: 'Backup 2 · Evidências Brutas',
+    part: 'Evidências Brutas',
     what: 'Detalha o que apareceu especificamente em cada relatório bruto publicado pelos autores em 08/06/2025 (ChatGPT, Claude, Copilot e Gemini).',
     why: 'Protege o grupo caso alguém faça uma pergunta bem técnica sobre diferenças entre o resumo do artigo e os arquivos individuais do axe-core.',
     terms: [
@@ -137,6 +137,12 @@ const STUDY_BY_ID = {
     qa: 'Excelente carta na manga se a professora perguntar "mas qual foi exatamente o erro do Copilot ou do Gemini?".',
   },
 };
+
+const esc = (s) =>
+  String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 
 export function createStudyController(slides, mainCount, onToggle) {
   const drawer = document.getElementById('study-drawer');
@@ -153,6 +159,7 @@ export function createStudyController(slides, mainCount, onToggle) {
   const headPart = drawer.querySelector('#study-part');
   const body = drawer.querySelector('#study-body');
   const closeBtn = drawer.querySelector('#study-close');
+  let lastSlideId = null;
 
   const isOpen = () => document.body.classList.contains('study-open');
 
@@ -168,9 +175,14 @@ export function createStudyController(slides, mainCount, onToggle) {
   closeBtn?.addEventListener('click', () => setOpen(false));
 
   function update(slideEl, idx) {
+    if (slideEl.id === lastSlideId) return;
+    lastSlideId = slideEl.id;
     const info = STUDY_BY_ID[slideEl.id];
     const numLabel = idx < mainCount ? `Slide ${idx + 1} de ${mainCount}` : `Backup ${idx - mainCount + 1}`;
-    const rawHeading = slideEl.querySelector('h2, h1')?.textContent?.replace(/\s+/g, ' ').trim() || slideEl.id;
+    const headingEl = slideEl.querySelector('h2, h1');
+    const rawHeading = headingEl
+      ? headingEl.innerHTML.replace(/<br\s*\/?>/gi, ' ').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim()
+      : slideEl.id;
 
     if (headPart) headPart.textContent = info ? `${numLabel} · ${info.part}` : numLabel;
     if (headTitle) headTitle.textContent = rawHeading;
@@ -182,17 +194,17 @@ export function createStudyController(slides, mainCount, onToggle) {
     }
 
     const termsHtml = info.terms
-      .map(([t, d]) => `<li><strong>${t}:</strong> ${d}</li>`)
+      .map(([t, d]) => `<li><strong>${esc(t)}:</strong> ${esc(d)}</li>`)
       .join('');
 
     body.innerHTML = `
       <section class="study-sec">
         <h3>O que este slide mostra</h3>
-        <p class="study-p">${info.what}</p>
+        <p class="study-p">${esc(info.what)}</p>
       </section>
       <section class="study-sec">
         <h3>Por que isso importa</h3>
-        <p class="study-p">${info.why}</p>
+        <p class="study-p">${esc(info.why)}</p>
       </section>
       <section class="study-sec">
         <h3>Termos explicados fácil</h3>
@@ -200,7 +212,7 @@ export function createStudyController(slides, mainCount, onToggle) {
       </section>
       <section class="study-sec study-qa">
         <h3>Se perguntarem na aula</h3>
-        <p class="study-p">${info.qa}</p>
+        <p class="study-p">${esc(info.qa)}</p>
       </section>
       <details class="study-overview">
         <summary>Resumo geral do trabalho (30s)</summary>
