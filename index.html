@@ -94,7 +94,10 @@ body.ready #loading{opacity:0;pointer-events:none}
 <div id="stage">
  <!-- Slide 1: Capa (Participante 1 · 0:30) -->
  <section class="slide tema-escuro xr" id="cover" data-max="1" data-t="0:30" data-notes="[Participante 1] O nosso trabalho trata de acessibilidade em plataformas de IA generativa, tomando como base o estudo comparativo de De Souza, Silveira e Monteiro publicado no IHC 2025. A pergunta que guia a apresentação é direta: ferramentas que milhões de pessoas usam todos os dias realmente funcionam para quem tem alguma deficiência? [clique] Aqui estão os quatro integrantes do grupo, e ao lado já dá para ver a diferença entre uma interface que chega com contraste baixo e o mesmo chat ajustado para o padrão mínimo da WCAG.">
-  <div class="kick">Interação Humano-Computador · Tópico Especial</div>
+  <div class="cover-brand">
+   <span class="uni-badge"><img src="/src/assets/logos/unipampa.svg" alt="UNIPAMPA — Universidade Federal do Pampa"></span>
+   <div class="kick">Interação Humano-Computador · Tópico Especial</div>
+  </div>
   <h1>Acessibilidade em<br>Plataformas de <mark>IA Generativa</mark></h1>
   <p class="cover-sub">Análise Comparativa entre Ferramentas Populares · De Souza, Silveira &amp; Monteiro (IHC 2025)</p>
   <div class="xr-team" data-s="1" aria-label="Integrantes do grupo">
@@ -304,7 +307,7 @@ body.ready #loading{opacity:0;pointer-events:none}
  </section>
 
  <!-- Slide 7: Discussão & Exemplos Reais de Violações (Participante 3 · 1:20) -->
- <section class="slide tema-escuro xr" id="violacoes" data-sec="Discussão" data-transition="shatter" data-t="1:20" data-notes="[Participante 3] Saindo dos números e olhando para o que realmente trava quem usa a interface, duas grandes famílias de problemas se repetem entre os serviços. [clique] Na severidade crítica, pela WCAG 2.1.1 de teclado, controles essenciais como o botão de anexar arquivo (#upload-file-btn) e o #system-hint-button no ChatGPT simplesmente não podiam ser alcançados com a tecla Tab, além de ações implementadas em div sem semântica de botão. Para quem navega sem mouse, isso bloqueia tarefas básicas. [clique] No princípio Perceptível, aparece o problema de contraste: o tom de cinza claro #8F8F8F surgiu na barra lateral do ChatGPT, em contadores do Copilot e em rodapés do Gemini. A comparação mostra na prática o quanto 3,07:1 em Chats e 3,23:1 em texto secundário ficam abaixo do mínimo de 4,5:1 — e como o #727272 sugerido pelo axe já resolve. [clique] Por fim, nas falhas graves e moderadas, surgem saltos na ordem de tabulação (focus-guard 28 para 1), botões sem nome acessível para leitores de tela, aria-expanded colocado em div sem papel compatível e links genéricos como Learn more. Até o Gemini, que liderou com 92%, repetiu padrões parecidos, mostrando que design tokens e bibliotecas compartilhadas espalham falhas de forma sistêmica.">
+ <section class="slide tema-escuro xr" id="violacoes" data-sec="Discussão" data-t="1:20" data-notes="[Participante 3] Saindo dos números e olhando para o que realmente trava quem usa a interface, duas grandes famílias de problemas se repetem entre os serviços. [clique] Na severidade crítica, pela WCAG 2.1.1 de teclado, controles essenciais como o botão de anexar arquivo (#upload-file-btn) e o #system-hint-button no ChatGPT simplesmente não podiam ser alcançados com a tecla Tab, além de ações implementadas em div sem semântica de botão. Para quem navega sem mouse, isso bloqueia tarefas básicas. [clique] No princípio Perceptível, aparece o problema de contraste: o tom de cinza claro #8F8F8F surgiu na barra lateral do ChatGPT, em contadores do Copilot e em rodapés do Gemini. A comparação mostra na prática o quanto 3,07:1 em Chats e 3,23:1 em texto secundário ficam abaixo do mínimo de 4,5:1 — e como o #727272 sugerido pelo axe já resolve. [clique] Por fim, nas falhas graves e moderadas, surgem saltos na ordem de tabulação (focus-guard 28 para 1), botões sem nome acessível para leitores de tela, aria-expanded colocado em div sem papel compatível e links genéricos como Learn more. Até o Gemini, que liderou com 92%, repetiu padrões parecidos, mostrando que design tokens e bibliotecas compartilhadas espalham falhas de forma sistêmica.">
   <div class="kick">Discussão · Anatomia das Violações Reais</div>
   <h2>Dois padrões recorrentes unem todas as plataformas: <em>contraste</em> e <em>semântica</em>.</h2>
   <div class="grid three" style="margin-top:18px;align-items:stretch">
@@ -443,16 +446,28 @@ body.ready #loading{opacity:0;pointer-events:none}
     <span class="chip">Lição 01</span>
     <h3>Acessibilidade desde o início</h3>
     <p style="margin-top:8px">HTML semântico (<code>&lt;button&gt;</code> em vez de <code>&lt;div&gt;</code>), foco visível e rótulos claros evitam bloqueios críticos sem custo arquitetural.</p>
+    <div class="lesson-demo d1" aria-hidden="true">
+     <div class="ld-row ld-bad"><span>&lt;div onclick&gt;</span><small>Tab pula ✗</small></div>
+     <div class="ld-row ld-good"><span>&lt;button aria-label="Anexar"&gt;</span><small>Foco ✓</small></div>
+    </div>
    </div>
    <div class="card accent-amb" data-s="2">
     <span class="chip amb">Lição 02</span>
     <h3>Tokens amplificam escolhas</h3>
     <p style="margin-top:8px">Um único tom de cinza abaixo de 4,5:1 (<code>#8F8F8F</code>) se replica em menus, contadores e rodapés — validar o design system protege o produto inteiro.</p>
+    <div class="lesson-demo d2" aria-hidden="true">
+     <div class="ld-token"><code>--muted</code> <span class="ld-ratio"></span></div>
+     <div class="ld-chips"><span>Menu</span><span>Contador</span><span>Rodapé</span></div>
+    </div>
    </div>
    <div class="card accent-blue" data-s="3">
     <span class="chip blue">Lição 03</span>
     <h3>Automação é piso, não teto</h3>
     <p style="margin-top:8px">Auditoria automática no CI captura regressões rápido, mas precisa ser combinada com navegação só por teclado e testes com usuários reais.</p>
+    <div class="lesson-demo d3" aria-hidden="true">
+     <div class="ld-step s-auto"><b>1. axe-core</b><span>regras automáticas ✓</span></div>
+     <div class="ld-step s-user"><b>2. Tab + Leitor</b><span>fluxo real com usuário ✓</span></div>
+    </div>
    </div>
   </div>
  </section>
@@ -476,6 +491,13 @@ body.ready #loading{opacity:0;pointer-events:none}
    <div class="author-pill">Rafael da Silva Moral</div>
    <div class="author-pill">Rodrigo Pfeiffer da Silva</div>
    <div class="author-pill">Victor Bittencourt da Silva</div>
+  </div>
+  <div class="ai-credits" aria-label="IAs utilizadas na criação desta apresentação">
+   <span class="ai-credits-label">Apoio de IA na produção</span>
+   <div class="ai-logos">
+    <span class="ai-badge"><img src="/src/assets/logos/antigravity.svg" alt="Google Antigravity"></span>
+    <span class="ai-badge ai-claude"><img src="/src/assets/logos/claude.svg" alt="Claude"><strong>Claude</strong></span>
+   </div>
   </div>
  </section>
 
