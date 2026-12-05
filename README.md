@@ -1,4 +1,10 @@
-# deck-3d-template
+# slides-IHC
+
+**Live:** https://rafaleel.github.io/slides-IHC/
+
+Offline single-file 2D + 3D slide deck (in Brazilian Portuguese) for an HCI course presentation on accessibility in generative AI platforms, based on De Souza, Silveira & Monteiro (IHC 2025), https://doi.org/10.5753/ihc_estendido.2025.13268.
+
+## Built from deck-3d-template
 
 A reusable starter template for **single-file, 100% offline, hybrid 2D + 3D WebGL presentations** built with Three.js, GSAP, KaTeX, Fontsource, Vite (`vite-plugin-singlefile`), and Playwright.
 
