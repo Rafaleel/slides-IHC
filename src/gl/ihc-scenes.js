@@ -109,7 +109,8 @@ function swapAtBeam(tl, slide, columns, width, gap) {
     tl.fromTo(now, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ...t }, at);
     // clip-path alone leaves both layers in the accessibility tree
     tl.fromTo(now, { visibility: 'hidden' }, { visibility: 'inherit', duration: 0.01 }, at);
-    tl.set(then, { visibility: 'hidden' }, at + t.duration);
+    // explicit start value: a rewound tl.set would leave inline 'visible', which beats a hidden slide
+    tl.fromTo(then, { visibility: 'inherit' }, { visibility: 'hidden', duration: 0.01 }, at + t.duration);
   });
 }
 
