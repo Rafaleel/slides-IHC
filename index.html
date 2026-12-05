@@ -80,8 +80,8 @@ body.ready #loading{opacity:0;pointer-events:none}
 <button type="button" id="sair" aria-label="Sair da tela cheia">✕</button>
 
 <div id="stage">
- <!-- Slide 1: Capa (Antone · 0:30) -->
- <section class="slide tema-escuro xr" id="cover" data-max="1" data-t="0:30" data-notes="[Antone] Olá a todos! Hoje apresentamos nosso tópico especial de Interação Humano-Computador: Acessibilidade em Plataformas de IA Generativa. [clique] Nosso grupo é composto por Antone Bilheri Salbego, Rafael da Silva Moral, Rodrigo Pfeiffer da Silva e Victor Bittencourt da Silva, tomando como referência o artigo de De Souza, Silveira e Monteiro publicado no IHC 2025.">
+ <!-- Slide 1: Capa (Participante 1 · 0:30) -->
+ <section class="slide tema-escuro xr" id="cover" data-max="1" data-t="0:30" data-notes="[Participante 1] O nosso trabalho trata de acessibilidade em plataformas de IA generativa, tomando como base o estudo comparativo de De Souza, Silveira e Monteiro publicado no IHC 2025. A pergunta que guia a apresentação é direta: ferramentas que milhões de pessoas usam todos os dias realmente funcionam para quem tem alguma deficiência? [clique] Aqui estão os quatro integrantes do grupo, e ao lado já dá para ver a diferença entre uma interface que chega com contraste baixo e o mesmo chat ajustado para o padrão mínimo da WCAG.">
   <div class="kick">Interação Humano-Computador · Tópico Especial</div>
   <h1>Acessibilidade em<br>Plataformas de <mark>IA Generativa</mark></h1>
   <p class="cover-sub">Análise Comparativa entre Ferramentas Populares · De Souza, Silveira &amp; Monteiro (IHC 2025)</p>
@@ -109,8 +109,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 2: O Tema e a Relação com IHC (Antone · 0:50) -->
- <section class="slide tema-escuro xr" id="tema-ihc" data-sec="Tema &amp; IHC" data-transition="wipe" data-t="0:50" data-notes="[Antone] Antes de entrar nos dados do artigo, vale conectar o tema diretamente ao que estudamos ao longo do semestre em IHC. [clique] Na disciplina, vimos que qualidade em uso vai muito além da estética: envolve usabilidade, acessibilidade e inclusão digital, estruturadas na Web pelas diretrizes WCAG 2.2 e seus quatro princípios POUR — Perceptível, Operável, Compreensível e Robusto, tendo o nível AA como alvo prático. [clique] Também estudamos métodos de avaliação de interfaces: o artigo aplica inspeção automatizada como linha de base replicável, reconhecendo que ela complementa — e não substitui — a avaliação manual e com usuários reais.">
+ <!-- Slide 2: O Tema e a Relação com IHC (Participante 1 · 0:50) -->
+ <section class="slide tema-escuro xr" id="tema-ihc" data-sec="Tema &amp; IHC" data-transition="wipe" data-t="0:50" data-notes="[Participante 1] Esse tema se conecta diretamente com o que vimos ao longo do semestre em IHC: qualidade em uso não é só interface bonita, envolve usabilidade, acessibilidade e inclusão digital. [clique] Na web, a referência prática é a WCAG 2.2, organizada nos quatro princípios POUR — Perceptível, Operável, Compreensível e Robusto — tendo o nível AA como meta comum. Cada ponto no chat ilustrativo mostra onde isso aparece na prática: contraste legível, navegação inteira por teclado com foco visível, textos e links claros e HTML/ARIA que leitores de tela consigam interpretar. [clique] Outro ponto da disciplina é avaliação de interfaces: o artigo usa inspeção automatizada como linha de base rápida e replicável, mas deixando claro que ela não substitui testes manuais nem avaliação com usuários reais.">
   <div class="kick">Tema &amp; Conexão com o Semestre</div>
   <h2>Por que acessibilidade em IA generativa é um problema central de <em>IHC</em>?</h2>
   <p class="lead">O artigo traduz conceitos centrais da disciplina — diretrizes de acessibilidade, qualidade em uso e avaliação de interfaces — para a geração atual de assistentes conversacionais.</p>
@@ -137,8 +137,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 3: Contexto e Problema — Cena 3D Escura (Antone · 0:55) -->
- <section class="slide tema-escuro xr" id="contexto" data-sec="Contexto" data-transition="wipe" data-max="2" data-t="0:55" data-notes="[Antone] Qual é o problema que motiva o estudo? Na tela estão cópias de 2025 das quatro plataformas, guardadas pelo Internet Archive. Plataformas como ChatGPT, Microsoft Copilot, Google Gemini e Claude tornaram-se ferramentas cotidianas para estudo, trabalho e criação. [clique] Apesar dessa adoção massiva, poucos estudos verificam se essas interfaces atendem à WCAG. [clique] Quando o feixe da inspeção passa, as telas mudam para as de hoje, e a literatura revela barreiras graves: Acosta-Vargas et al. (2024) encontraram problemas significativos em 50 aplicações de IA; Sarangam (2024) mostrou que a maioria dos chatbots ainda carece de suporte nativo a leitores de tela; e estudos clássicos como Vigo et al. (2013) e Brajnik (2009) alertam para os limites dos verificadores automáticos. Passo agora para o Rafael apresentar o objetivo e o método.">
+ <!-- Slide 3: Contexto e Problema (Participante 1 · 0:55) -->
+ <section class="slide tema-escuro xr" id="contexto" data-sec="Contexto" data-transition="wipe" data-max="2" data-t="0:55" data-notes="[Participante 1] ChatGPT, Microsoft Copilot, Google Gemini e Claude viraram ferramentas do dia a dia para estudar, programar e trabalhar. Na tela aparecem cópias de 2025 dessas quatro páginas guardadas no Internet Archive. [clique] O problema é que, mesmo com essa adoção gigante, poucas auditorias verificam se as próprias interfaces das IAs seguem a WCAG 2.2 — muitas vezes assume-se que tecnologia de ponta já nasce inclusiva. [clique] Quando o feixe de inspeção passa e revela as telas atuais, a literatura mostra que não é bem assim: Acosta-Vargas et al. em 2024 acharam barreiras sérias em 50 aplicações de IA; Sarangam em 2024 mostrou que a maioria dos chatbots ainda não tem suporte nativo adequado a leitores de tela; e Vigo et al. e Brajnik já alertavam que verificadores automáticos têm limites e precisam ser lidos com critério.">
   <div class="kick">Contexto &amp; Problema</div>
   <h2>Adoção global massiva, mas <span class="teal">barreiras persistentes</span> para pessoas com deficiência.</h2>
   <p class="xr-line">Uso massivo em tarefas acadêmicas, profissionais e criativas. <b>Alta tecnologia = inclusiva?</b></p>
@@ -152,8 +152,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 4: Objetivo do Trabalho (Rafael · 0:45) -->
- <section class="slide tema-escuro xr" id="objetivo" data-sec="Objetivo" data-transition="wipe" data-t="0:45" data-notes="[Rafael] Obrigado, Antone! Diante desse cenário, qual foi o objetivo central do artigo de De Souza, Silveira e Monteiro? [clique] O objetivo principal foi analisar comparativamente a acessibilidade das interfaces web iniciais — o primeiro ponto de contato do usuário — das quatro plataformas líderes de IA generativa: ChatGPT, Microsoft Copilot, Google Gemini e Claude, frente às diretrizes WCAG 2.1 e 2.2. [clique] Como objetivos específicos, o estudo buscou quantificar conformidades e violações, mapear a distribuição das falhas por princípio POUR e nível de severidade, e propor boas práticas objetivas de front-end para orientar desenvolvedores.">
+ <!-- Slide 4: Objetivo do Trabalho (Participante 2 · 0:45) -->
+ <section class="slide tema-escuro xr" id="objetivo" data-sec="Objetivo" data-transition="wipe" data-t="0:45" data-notes="[Participante 2] Com esse problema em mente, o objetivo do artigo é fazer uma análise comparativa da acessibilidade das quatro plataformas de IA generativa mais populares. [clique] Os autores focaram nas páginas iniciais públicas — o primeiro ponto de contato de qualquer pessoa com ChatGPT, Microsoft Copilot, Google Gemini e Claude — avaliando o quanto elas aderem às diretrizes WCAG 2.1 e 2.2. [clique] Na prática, o estudo busca responder três perguntas: qual é o nível mínimo de conformidade automática de cada ferramenta, em quais princípios POUR e níveis de gravidade as falhas se concentram, e quais ajustes imediatos no front-end resolvem a maior parte dessas barreiras.">
   <div class="kick">Objetivo do Trabalho</div>
   <h2>Auditar as 4 plataformas líderes e propor <em>boas práticas</em> de inclusão.</h2>
   <div class="grid asymmetric" style="margin-top:22px">
@@ -180,8 +180,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 5: Método — Cena 3D Escura (Rafael · 1:25) -->
- <section class="slide tema-escuro xr" id="metodo" data-sec="Método" data-transition="wipe" data-max="2" data-t="1:25" data-notes="[Rafael] Para garantir replicabilidade no curto prazo, os autores definiram um protocolo de avaliação automatizada realizado em 8 de junho de 2025. As páginas iniciais públicas dos quatro serviços foram abertas no Google Chrome 125, em desktop e zoom padrão de 100%. [clique] Cada interface foi auditada com a extensão Accessibility Insights for Web versão 2.46, que executa internamente o motor axe-core 4.10 — rodando 35 testes baseados na WCAG 2.2. [clique] Quatro métricas foram registradas: número absoluto de falhas, taxa de conformidade (testes aprovados divididos pelo total executado), distribuição pelos quatro princípios POUR e classificação de severidade do axe-core (crítica, grave, moderada ou leve). Como não houve participantes humanos e apenas páginas públicas foram analisadas, o estudo ficou isento de comitê de ética. Agora o Rodrigo apresenta os resultados.">
+ <!-- Slide 5: Método (Participante 2 · 1:25) -->
+ <section class="slide tema-escuro xr" id="metodo" data-sec="Método" data-transition="wipe" data-max="2" data-t="1:25" data-notes="[Participante 2] Para que o estudo fosse objetivo e fácil de replicar, os autores montaram um protocolo padronizado em 8 de junho de 2025. As páginas iniciais públicas dos quatro serviços foram abertas no mesmo ambiente: Google Chrome 125, em desktop, com zoom padrão em 100%. [clique] Sobre cada página foi rodada a extensão Accessibility Insights for Web na versão 2.46, que usa internamente o motor axe-core 4.10 para executar 35 verificações automáticas baseadas na WCAG 2.2. [clique] A partir dos relatórios gerados, foram registradas quatro métricas: o número absoluto de falhas por página, a taxa de conformidade — testes aprovados divididos pelo total analisado —, a distribuição das falhas pelos quatro princípios POUR e a severidade atribuída pelo axe-core, que vai de leve até crítica. Como só foram analisadas páginas públicas sem participantes humanos nem dados pessoais, o estudo ficou isento de comitê de ética.">
   <div class="kick">Metodologia · 8 de junho de 2025</div>
   <h2>Pipeline automatizado com <span class="teal" style="white-space:nowrap">axe-core 4.10</span> sobre 35 regras WCAG 2.2.</h2>
   <div class="xr-pipe">
@@ -220,8 +220,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 6: Principais Resultados Quantitativos (Rodrigo · 1:05) -->
- <section class="slide tema-escuro xr" id="resultados" data-sec="Resultados" data-transition="wipe" data-t="1:05" data-notes="[Rodrigo] Obrigado, Rafael! Vamos aos principais resultados quantitativos das 118 verificações geradas nas quatro plataformas. [clique] Na Tabela 1, o Google Gemini obteve o melhor desempenho, com 92% de conformidade (24 aprovações e apenas 2 falhas). Em seguida vêm o Microsoft Copilot com 79% (27 de 34; 7 falhas) e o Claude com 77% (24 de 31; 7 falhas). O ChatGPT teve o maior número de falhas — 8 em 32 testes — ficando com 75%. [clique] Porém, o dado mais marcante está na severidade: 100% das plataformas apresentaram pelo menos uma violação crítica. No geral, 13% das falhas foram críticas, 54% graves e 33% moderadas — e 63% se concentraram nos princípios Perceptível e Operável.">
+ <!-- Slide 6: Principais Resultados Quantitativos (Participante 3 · 1:05) -->
+ <section class="slide tema-escuro xr" id="resultados" data-sec="Resultados" data-transition="wipe" data-t="1:05" data-notes="[Participante 3] No total, a auditoria gerou 118 verificações somando as quatro plataformas, e aqui temos o resumo direto da Tabela 1 junto com os recortes das barras dos relatórios originais. [clique] O Google Gemini teve o melhor índice, com 92% de conformidade: 24 testes aprovados e apenas 2 falhas em 26 analisados. Depois aparecem o Microsoft Copilot com 79% (27 aprovados e 7 falhas em 34) e o Claude com 77% (24 aprovados e 7 falhas em 31). O ChatGPT ficou por último com 75%, somando 8 falhas em 32 testes. [clique] Mas o número mais importante não é o ranking, e sim a gravidade: todas as quatro plataformas — 100% delas — apresentaram pelo menos uma violação crítica. No conjunto geral, 13% das falhas foram críticas, 54% graves e 33% moderadas, com cerca de 63% concentradas nos princípios Perceptível e Operável.">
   <div class="kick">Principais Resultados · Tabela 1 do Artigo</div>
   <h2>Gemini lidera com <em>92%</em>, mas <em>todas</em> apresentaram falhas críticas.</h2>
   <div class="grid asymmetric" style="margin-top:18px;align-items:start">
@@ -291,8 +291,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   <p class="xr-source">Fonte: Tabela 1 do artigo. Barras: recortes dos quatro relatórios publicados pelos autores (08/06/2025).</p>
  </section>
 
- <!-- Slide 7: Discussão & Exemplos Reais de Violações (Rodrigo · 1:20) -->
- <section class="slide tema-escuro xr" id="violacoes" data-sec="Discussão" data-transition="wipe" data-t="1:20" data-notes="[Rodrigo] Mas o que essas violações significam na prática para quem usa a interface? [clique] No nível crítico, pela WCAG 2.1.1 de teclado, controles essenciais como #upload-file-btn e #system-hint-button no ChatGPT simplesmente não são alcançáveis via tecla Tab, além de controles feitos com div sem semântica de botão. [clique] No princípio Perceptível, o artigo destaca um padrão recorrente: o token de cinza claro #8F8F8F usado na barra lateral do ChatGPT, nos contadores do Copilot e nos rodapés do Gemini. Aqui na tela vemos exatamente o problema: razões de 3,07:1 em Chats e 3,23:1 em texto secundário, abaixo do mínimo de 4,5:1 do nível AA. [clique] Já nas falhas graves e moderadas, aparecem saltos de foco (focus-guard 28 para 1), botões sem nome acessível (button-name), aria-expanded em div sem papel compatível e links genéricos como Learn more. Isso mostra que bibliotecas e design tokens comuns propagam barreiras de forma sistemática. Passo para o Victor.">
+ <!-- Slide 7: Discussão & Exemplos Reais de Violações (Participante 3 · 1:20) -->
+ <section class="slide tema-escuro xr" id="violacoes" data-sec="Discussão" data-transition="wipe" data-t="1:20" data-notes="[Participante 3] Saindo dos números e olhando para o que realmente trava quem usa a interface, duas grandes famílias de problemas se repetem entre os serviços. [clique] Na severidade crítica, pela WCAG 2.1.1 de teclado, controles essenciais como o botão de anexar arquivo (#upload-file-btn) e o #system-hint-button no ChatGPT simplesmente não podiam ser alcançados com a tecla Tab, além de ações implementadas em div sem semântica de botão. Para quem navega sem mouse, isso bloqueia tarefas básicas. [clique] No princípio Perceptível, aparece o problema de contraste: o tom de cinza claro #8F8F8F surgiu na barra lateral do ChatGPT, em contadores do Copilot e em rodapés do Gemini. A comparação mostra na prática o quanto 3,07:1 em Chats e 3,23:1 em texto secundário ficam abaixo do mínimo de 4,5:1 — e como o #727272 sugerido pelo axe já resolve. [clique] Por fim, nas falhas graves e moderadas, surgem saltos na ordem de tabulação (focus-guard 28 para 1), botões sem nome acessível para leitores de tela, aria-expanded colocado em div sem papel compatível e links genéricos como Learn more. Até o Gemini, que liderou com 92%, repetiu padrões parecidos, mostrando que design tokens e bibliotecas compartilhadas espalham falhas de forma sistêmica.">
   <div class="kick">Discussão · Anatomia das Violações Reais</div>
   <h2>Dois padrões recorrentes unem todas as plataformas: <em>contraste</em> e <em>semântica</em>.</h2>
   <div class="grid three" style="margin-top:18px;align-items:stretch">
@@ -341,8 +341,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   <p class="xr-source">Contraste e ARIA: reconstrução a partir do relatório dos autores · ChatGPT · 08/06/2025 (não é captura de tela).</p>
  </section>
 
- <!-- Slide 8: Recomendações Imediatas — Cena 3D Escura (Victor · 0:50) -->
- <section class="slide tema-escuro xr" id="recomendacoes" data-sec="Recomendações" data-transition="wipe" data-max="2" data-t="0:50" data-notes="[Victor] Obrigado, Rodrigo! Nos cartões estão evidências de 2025; quando o feixe passa, aparecem exemplos de hoje. A boa notícia trazida pelo artigo é que a maioria dessas barreiras não exige reescrever o back-end nem os modelos de IA. [clique] Elas estão concentradas na camada de front-end: contraste de texto, ícones sem rótulo e elementos não focáveis. [clique] Ao aplicar três intervenções simples — ajustar o token de cinza para no mínimo 4,5:1, garantir aria-label ou texto visível em todo botão e ícone, e corrigir a ordem de tabulação com foco visível e tabindex 0 — elimina-se a maior parte das violações críticas e graves sem refatoração extensa.">
+ <!-- Slide 8: Recomendações Imediatas (Participante 4 · 0:50) -->
+ <section class="slide tema-escuro xr" id="recomendacoes" data-sec="Recomendações" data-transition="wipe" data-max="2" data-t="0:50" data-notes="[Participante 4] A parte mais prática do artigo é mostrar que corrigir a maioria dessas falhas não exige mexer no back-end nem nos modelos de IA — são ajustes diretos no front-end. Nos cartões aparecem primeiro evidências de 2025. [clique] Os três problemas principais são exatamente os que vimos: texto secundário em cinza fraco, ícones sem rótulo acessível e elementos interativos feitos em div fora da ordem de tabulação. [clique] Quando o feixe passa, vemos exemplos de como isso fica corrigido hoje e quais são as três ações imediatas propostas pelos autores: trocar o cinza por uma cor com contraste de pelo menos 4,5:1, colocar aria-label ou texto visível em todo botão e ícone, e corrigir a navegação por teclado com botões nativos, foco visível e tabindex 0.">
   <div class="kick">Recomendações Imediatas · Camada de Front-end</div>
   <h2>Três ajustes simples eliminam a <span class="teal">maioria das violações</span> sem refatorar o sistema.</h2>
   <div class="xr-fixes xr-gl">
@@ -396,8 +396,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 9: Considerações Finais e Próximos Passos (Victor · 0:40) -->
- <section class="slide tema-escuro xr" id="conclusao" data-sec="Conclusão" data-transition="wipe" data-t="0:40" data-notes="[Victor] Chegando às considerações finais do artigo: [clique] Primeiro, sistemas altamente tecnológicos não garantem, por si só, interfaces inclusivas — todas as plataformas líderes violaram critérios básicos da WCAG. A correção é viável no front-end e integrar verificadores automáticos ao ciclo de desenvolvimento evita regressões. [clique] Segundo, os autores apontam três frentes para trabalhos futuros: testes assistivos manuais com leitores de tela (NVDA, JAWS, VoiceOver e TalkBack) em fluxos reais, ampliação do escopo para áreas autenticadas, modais e apps móveis, e cobertura de novos critérios da WCAG 2.2 como foco não encoberto, alvo mínimo e autenticação acessível.">
+ <!-- Slide 9: Considerações Finais e Próximos Passos (Participante 4 · 0:40) -->
+ <section class="slide tema-escuro xr" id="conclusao" data-sec="Conclusão" data-transition="wipe" data-t="0:40" data-notes="[Participante 4] Nas considerações finais, o recado central do estudo é claro. [clique] Alta sofisticação tecnológica não garante inclusão por si só: todas as plataformas líderes falharam em requisitos básicos de contraste e teclado. Ao mesmo tempo, como as correções são pontuais no front-end, colocar verificações automáticas na rotina de desenvolvimento ajuda a evitar regressões desde o início. [clique] Como próximos passos, os autores propõem ir além da automação: fazer testes manuais só com teclado e com leitores de tela como NVDA, JAWS, VoiceOver e TalkBack em fluxos reais; ampliar a auditoria para páginas autenticadas, modais e aplicativos móveis; e cobrir critérios novos da WCAG 2.2, como foco não encoberto, alvo mínimo clicável e autenticação acessível.">
   <div class="kick">Considerações Finais</div>
   <h2>Alta tecnologia não garante <em>inclusão automática</em> — mas o caminho é claro.</h2>
   <div class="grid two" style="margin-top:18px">
@@ -422,8 +422,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 10: Lições Aprendidas (Victor · 0:30) -->
- <section class="slide tema-escuro xr" id="licoes" data-sec="Lições Aprendidas" data-transition="wipe" data-t="0:30" data-notes="[Victor] Por fim, quais lições aprendidas nosso grupo leva deste trabalho para a prática de IHC e engenharia de software? [clique] Primeira: acessibilidade precisa entrar no projeto desde o primeiro protótipo — corrigir contraste, foco e semântica no início custa muito menos do que remediar depois. Segunda: design tokens acessíveis multiplicam inclusão em toda a interface, assim como um único token mal calibrado multiplica falhas. [clique] Terceira: ferramentas automáticas como o axe-core são um piso indispensável, mas nunca o teto — testar sem mouse e com leitores de tela é o que revela barreiras reais de interação.">
+ <!-- Slide 10: Lições Aprendidas (Participante 4 · 0:30) -->
+ <section class="slide tema-escuro xr" id="licoes" data-sec="Lições Aprendidas" data-transition="wipe" data-t="0:30" data-notes="[Participante 4] Olhando para a nossa prática em IHC e desenvolvimento de software, tiramos três lições principais desse trabalho. [clique] Primeiro, pensar em acessibilidade desde o começo — usando HTML semântico, foco visível e rótulos claros — evita bloqueios críticos quase sem custo extra. Segundo, design tokens amplificam decisões: um único cinza mal calibrado se espalha pelo produto inteiro, mas um token acessível protege todas as telas de uma vez. [clique] E terceiro, automação é piso, não teto: ferramentas como o axe-core pegam regressões rápido, mas só navegar sem mouse e testar com usuários reais revela se a experiência funciona de verdade.">
   <div class="kick">Lições Aprendidas pelo Grupo</div>
   <h2>O que levamos deste estudo para a prática de <em>IHC</em>.</h2>
   <div class="grid three" style="margin-top:22px">
@@ -445,8 +445,8 @@ body.ready #loading{opacity:0;pointer-events:none}
   </div>
  </section>
 
- <!-- Slide 11: Referência ABNT & Encerramento (Victor · 0:10) -->
- <section class="slide tema-escuro xr" id="referencias" data-sec="Referências" data-transition="wipe" data-t="0:10" data-notes="[Victor] Aqui está a referência principal em formato ABNT, acompanhada das obras-chave citadas no estudo. Muito obrigado pela atenção — ficamos à disposição para perguntas!">
+ <!-- Slide 11: Referência ABNT & Encerramento (Participante 4 · 0:10) -->
+ <section class="slide tema-escuro xr" id="referencias" data-sec="Referências" data-transition="wipe" data-t="0:10" data-notes="[Participante 4] Aqui fica a referência completa do artigo em formato ABNT, junto com as principais obras citadas no estudo e os integrantes do grupo. Ficamos à disposição para perguntas.">
   <div class="kick">Referência Principal · Formato ABNT</div>
   <h2>Referências &amp; Encerramento</h2>
   <div class="abnt-box" style="margin-top:12px">
