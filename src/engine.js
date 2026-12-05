@@ -1,5 +1,6 @@
 import gsap from 'gsap';
 import { audio } from './audio.js';
+import { createStudyController } from './study.js';
 import { isGLActive, renderNow, resizeAllGL, toggleGL } from './gl/core.js';
 import { passagem } from './passagens/index.js';
 import { attachTransitionGL, clearTransitionGL } from './gl/transitions.js';
@@ -165,19 +166,27 @@ export function initDeck(customBuilders = {}) {
     }
   });
 
-  // Fit 1600x900 stage cleanly to viewport
+  // Fit 1600x900 stage cleanly to viewport (reserving right rail when Study Drawer is open)
   const fit = () => {
     // In the lobby the stage sits inside the preview frame; presenting, it fills the window.
-    const frame = document.body.classList.contains('lobby') && $('#frame');
+    const inLobby = document.body.classList.contains('lobby');
+    const frame = inLobby && $('#frame');
+    const studyW =
+      !inLobby && document.body.classList.contains('study-open') && window.innerWidth >= 900
+        ? Math.min(430, Math.round(window.innerWidth * 0.34))
+        : 0;
     const box = frame
       ? frame.getBoundingClientRect()
-      : { left: 0, top: 0, width: window.innerWidth, height: window.innerHeight };
+      : { left: 0, top: 0, width: window.innerWidth - studyW, height: window.innerHeight };
     const s = Math.min(box.width / 1600, box.height / 900);
     stage.style.left = `${box.left + box.width / 2}px`;
     stage.style.top = `${box.top + box.height / 2}px`;
     stage.style.transform = `translate(-50%, -50%) scale(${s})`;
     resizeAllGL(s);
   };
+  const study = createStudyController(slides, mainCount, () => {
+    requestAnimationFrame(fit);
+  });
   window.addEventListener('resize', fit);
   // The frame changes size when thumbnails and fonts load.
   if ($('#frame')) new ResizeObserver(fit).observe($('#frame'));
@@ -216,6 +225,7 @@ export function initDeck(customBuilders = {}) {
       : 'Fim da apresentação';
 
     onChange?.(cur);
+    study.update(sl, cur);
     document.body.classList.toggle('dark-slide', Boolean(sl.querySelector('.gl-stage.is-fullscreen')) || sl.classList.contains('tema-escuro'));
     document.body.classList.toggle('dark-css', sl.classList.contains('tema-escuro'));
     if (pg) {
@@ -644,8 +654,8 @@ export function initDeck(customBuilders = {}) {
     if ($('#script')?.style.display === 'block' && k !== 'Escape' && k !== 't' && k !== 'T') {
       return;
     }
-    // Leave Space/Enter to a focused lobby button.
-    if ((k === ' ' || k === 'Enter') && e.target.closest?.('#lobby button, #lobby a')) return;
+    // Leave Space/Enter to a focused lobby or study-drawer control.
+    if ((k === ' ' || k === 'Enter') && e.target.closest?.('#lobby button, #lobby a, #study-drawer button, #study-drawer summary')) return;
     if (/^[0-9]$/.test(k)) {
       jb += k;
       const jp = $('#jump');
@@ -664,6 +674,7 @@ export function initDeck(customBuilders = {}) {
     }
     if (k === 'Escape') {
       jb = '';
+      study.close();
       ['#jump', '#help', '#script'].forEach((q) => {
         const el = $(q);
         if (el) el.style.display = 'none';
@@ -682,6 +693,9 @@ export function initDeck(customBuilders = {}) {
       tog('#notes');
     } else if (k === 't' || k === 'T') {
       tog('#script');
+    } else if (k === 'j' || k === 'J') {
+      const on = study.toggle();
+      toast(on ? 'Guia de estudo aberto (J fecha)' : 'Guia de estudo fechado');
     } else if (k === 'p' || k === 'P') {
       try {
         pw = window.open('', 'falas', 'width=820,height=560');

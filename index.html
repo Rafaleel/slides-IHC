@@ -79,6 +79,18 @@ body.ready #loading{opacity:0;pointer-events:none}
 </div>
 <button type="button" id="sair" aria-label="Sair da tela cheia">✕</button>
 
+<aside id="study-drawer" aria-labelledby="study-slide-title" aria-hidden="true">
+ <div class="study-head">
+  <div>
+   <p class="study-kicker" id="study-part">Guia de Estudo · Tecla J</p>
+   <h2 id="study-slide-title">Estudo do slide atual</h2>
+  </div>
+  <button type="button" id="study-close" aria-label="Fechar guia de estudo">✕</button>
+ </div>
+ <div id="study-body"></div>
+ <div class="study-foot"><span>Use <b>←</b> e <b>→</b> para trocar de slide estudando</span><span><b>J</b> ou <b>Esc</b> fecha</span></div>
+</aside>
+
 <div id="stage">
  <!-- Slide 1: Capa (Participante 1 · 0:30) -->
  <section class="slide tema-escuro xr" id="cover" data-max="1" data-t="0:30" data-notes="[Participante 1] O nosso trabalho trata de acessibilidade em plataformas de IA generativa, tomando como base o estudo comparativo de De Souza, Silveira e Monteiro publicado no IHC 2025. A pergunta que guia a apresentação é direta: ferramentas que milhões de pessoas usam todos os dias realmente funcionam para quem tem alguma deficiência? [clique] Aqui estão os quatro integrantes do grupo, e ao lado já dá para ver a diferença entre uma interface que chega com contraste baixo e o mesmo chat ajustado para o padrão mínimo da WCAG.">
@@ -523,6 +535,7 @@ body.ready #loading{opacity:0;pointer-events:none}
    <div><span>F</span><b>Tela cheia</b></div>
    <div><span>E</span><b>Alternar 3D WebGL / Plano B 2D</b></div>
    <div><span>N / T</span><b>Notas do apresentador / Roteiro completo</b></div>
+   <div><span>J</span><b>Guia de estudo do slide atual</b></div>
    <div><span>R</span><b>Reproduzir slide atual</b></div>
    <div><span>M</span><b>Ligar/desligar som sutil</b></div>
    <div><span>0–9 + Enter</span><b>Ir para o slide</b></div>
