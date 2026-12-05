@@ -29,4 +29,4 @@ npm run check -- --write
 npm run build
 npm run qa
 ```
-Then visually inspect `dist/apresentacao.pdf` (1600×900 final states) and/or Playwright screenshots of modified WebGL and `?nogl` Plan B slides to confirm zero clipping, zero overlap, crisp contrast, and clean framing.
+Then visually inspect `dist/apresentacao.pdf` (1600×900; one page per final state, plus the "then" state on slides with a then → now wipe) and/or Playwright screenshots of modified WebGL and `?nogl` Plan B slides to confirm zero clipping, zero overlap, crisp contrast, and clean framing.
