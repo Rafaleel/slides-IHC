@@ -20,7 +20,7 @@ export function createSyncController({ getState, applyRemote, isPrivate = () => 
   let lastSentKey = '';
   let lastSentAt = 0;
   let roomPos = null; // last position shared with the room, either direction
-  let live = '';
+  let live = {};
 
   const isActive = () => Boolean(topic);
 
@@ -41,9 +41,14 @@ export function createSyncController({ getState, applyRemote, isPrivate = () => 
     }
     pill.hidden = false;
     pill.className = state === 'live' ? 'is-live' : state === 'err' ? 'is-err' : '';
-    live = label;
-    pill.textContent = isPrivate() ? `Sala ${room} · só nesta tela` : label;
+    live = { state, label };
+    paintPill();
     pill.title = 'Clique para copiar o link da sala sincronizada (S desconecta)';
+  }
+
+  // a connection error stays readable even while this screen browses alone
+  function paintPill() {
+    if (pill && topic) pill.textContent = isPrivate() && live.state !== 'err' ? `Sala ${room} · só nesta tela` : live.label;
   }
 
   async function publish(payload) {
@@ -108,7 +113,7 @@ export function createSyncController({ getState, applyRemote, isPrivate = () => 
       const { cur, step } = getState();
       roomPos = { slide: cur, step };
     }
-    if (pill) pill.textContent = isPrivate() ? `Sala ${room} · só nesta tela` : live;
+    paintPill();
   }
 
   function connect(nextRoom, nextPin = '', announce = false) {
@@ -181,7 +186,9 @@ export function createSyncController({ getState, applyRemote, isPrivate = () => 
     }
     const newRoom = `ihc-${randomCode(4)}`;
     const newPin = String(Math.floor(1000 + Math.random() * 9000));
-    return connect(newRoom, newPin, true);
+    const ok = connect(newRoom, newPin, true);
+    privacyChanged(); // S with J open: newcomers still need the room position
+    return ok;
   }
 
   function broadcast(slide, step) {

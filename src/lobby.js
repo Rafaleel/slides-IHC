@@ -82,17 +82,11 @@ export function initLobby(deck) {
   const backdrop = $('#tech-backdrop');
   let closeDrawer = () => {};
   if (lobby && drawer && toggle && closeBtn && backdrop) {
-    const studyDrawer = $('#study-drawer');
     const inertTargets = [...lobby.children].filter((el) => el !== drawer && el !== backdrop);
     if (stage) inertTargets.push(stage);
     const setDrawer = (open, restoreFocus = true) => {
-      if (open && document.body.classList.contains('study-open')) {
-        document.body.classList.remove('study-open');
-        if (studyDrawer) {
-          studyDrawer.setAttribute('aria-hidden', 'true');
-          studyDrawer.inert = true;
-        }
-      }
+      // through its own close button, so a sync room learns the screen is shared again
+      if (open && document.body.classList.contains('study-open')) $('#study-close').click();
       drawer.classList.toggle('is-open', open);
       backdrop.classList.toggle('is-open', open);
       toggle.setAttribute('aria-expanded', String(open));

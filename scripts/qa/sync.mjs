@@ -46,5 +46,10 @@ assert.deepEqual(here, { cur: 4, step: 1 }, 'closing catches up');
 
 receive({ type: 'go', slide: 5, step: 0 });
 assert.equal(here.cur, 5, 'closed: follows the room');
+priv = true; sync.toggle(); sync.toggle(); sent.length = 0;
+move(9);
+relay.listeners.open(); // our own hello carries the new room's PIN
+receive({ type: 'hello', pin: sent.at(-1).pin });
+assert.equal(sent.at(-1)?.slide, 5, 'room created with J open still answers newcomers');
 console.log('sync OK');
 process.exit(0);
