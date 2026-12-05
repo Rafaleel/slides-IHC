@@ -59,6 +59,7 @@ for (const [i, data] of shots.entries()) {
 
 const sheet = await browser.newPage();
 await sheet.setContent(
+  `<title>Acessibilidade em Plataformas de IA Generativa — IHC</title>` +
   `<style>@page{size:1600px 900px;margin:0}body{margin:0}img{display:block;width:1600px;height:900px;break-after:page}</style>` +
     pages.map((d) => `<img src="data:image/jpeg;base64,${d}">`).join('')
 );

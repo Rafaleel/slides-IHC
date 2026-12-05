@@ -1396,3 +1396,19 @@ body.no-gl #stage > .slide.xr .xr-fixes > div {
   font: 700 40px/1 var(--H);
   color: #f4f4fa;
 }
+
+/* the room badge must never cover the STACK button or the tech drawer */
+body:has(#tech-drawer.is-open) #sync-pill {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  body.lobby #sync-pill {
+    left: auto;
+    right: 10px;
+  }
+}
+
+body.lobby #girar-dica {
+  color: #c4c4dc;
+}
