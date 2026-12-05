@@ -10,13 +10,16 @@ body {
   background: #07080f;
 }
 
-/* scrollbars: lilac thumb on a dark track (>= 3:1). Chrome ignores these rules if scrollbar-color is also set. */
+/* scrollbars: lilac thumb (>= 3:1); the thumbnail strip adds a dark track. Chrome ignores these rules if scrollbar-color is also set. */
 ::-webkit-scrollbar {
   width: 12px;
   height: 12px;
 }
-::-webkit-scrollbar-track {
+#thumbs::-webkit-scrollbar-track {
   background: #171929;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
   border-radius: 99px;
 }
 ::-webkit-scrollbar-thumb {
@@ -24,7 +27,7 @@ body {
   border: 2px solid transparent;
   border-radius: 99px;
 }
-::-webkit-scrollbar-thumb:hover {
+#thumbs::-webkit-scrollbar-thumb:hover {
   background-color: #ffd600;
 }
 ::-webkit-scrollbar-button,
@@ -845,9 +848,26 @@ body.no-gl #stage > .slide.xr .cine-caption {
 }
 
 /* Real captures (slides 3 and 8). */
-.xr-plats img {
+/* 2025 image and today's share one cell; the builders wipe between them with clip-path */
+.xr-swap {
+  display: grid;
   width: 100%;
-  height: 206px;
+}
+.xr-swap > figure {
+  grid-area: 1 / 1;
+  min-width: 0;
+  margin: 0;
+}
+.xr-plats figcaption {
+  margin-top: 6px;
+  text-align: center;
+  font: 500 15px var(--M);
+  color: #c4c4dc;
+}
+.xr-plats img {
+  display: block;
+  width: 100%;
+  height: 188px;
   object-fit: cover;
   border: 1px solid #3a3d63;
   border-radius: 10px;
@@ -862,6 +882,7 @@ body.no-gl #stage > .slide.xr .xr-fixes > div {
 .xr-shot {
   margin: 0;
   display: grid;
+  align-content: start;
   gap: 6px;
 }
 .xr-shot img {

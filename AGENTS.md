@@ -52,7 +52,7 @@ Every edit must preserve all required sections:
 |---|---|---|---|---|---|
 | 1 | `cover` | Light editorial + 3D PBR | Antone | 0:30 | 1 |
 | 2 | `tema-ihc` | Light editorial | Antone | 0:50 | 2 |
-| 3 | `contexto` | Dark, real captures + scanner | Antone | 0:55 | 2 |
+| 3 | `contexto` | Dark, 2025 → today captures + scanner | Antone | 0:55 | 2 |
 | 4 | `objetivo` | Light editorial | Rafael | 0:45 | 2 |
 | 5 | `metodo` | Dark, HTML pipeline | Rafael | 1:25 | 2 |
 | 6 | `resultados` | Light editorial + KaTeX | Rodrigo | 1:05 | 2 |

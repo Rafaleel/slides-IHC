@@ -10,7 +10,7 @@
 
 ## Slide 3 (contexto)
 
-[Antone] Qual é o problema que motiva o estudo? Na tela estão as interfaces de hoje; a auditoria é de junho de 2025. Plataformas como ChatGPT, Microsoft Copilot, Google Gemini e Claude tornaram-se ferramentas cotidianas para estudo, trabalho e criação. [clique] Apesar dessa adoção massiva, poucos estudos verificam se essas interfaces atendem à WCAG. [clique] Quando o feixe da inspeção passa, a literatura revela barreiras graves: Acosta-Vargas et al. (2024) encontraram problemas significativos em 50 aplicações de IA; Sarangam (2024) mostrou que a maioria dos chatbots ainda carece de suporte nativo a leitores de tela; e estudos clássicos como Vigo et al. (2013) e Brajnik (2009) alertam para os limites dos verificadores automáticos. Passo agora para o Rafael apresentar o objetivo e o método.
+[Antone] Qual é o problema que motiva o estudo? Na tela estão cópias de 2025 das quatro plataformas, guardadas pelo Internet Archive. Plataformas como ChatGPT, Microsoft Copilot, Google Gemini e Claude tornaram-se ferramentas cotidianas para estudo, trabalho e criação. [clique] Apesar dessa adoção massiva, poucos estudos verificam se essas interfaces atendem à WCAG. [clique] Quando o feixe da inspeção passa, as telas mudam para as de hoje, e a literatura revela barreiras graves: Acosta-Vargas et al. (2024) encontraram problemas significativos em 50 aplicações de IA; Sarangam (2024) mostrou que a maioria dos chatbots ainda carece de suporte nativo a leitores de tela; e estudos clássicos como Vigo et al. (2013) e Brajnik (2009) alertam para os limites dos verificadores automáticos. Passo agora para o Rafael apresentar o objetivo e o método.
 
 ## Slide 4 (objetivo)
 
@@ -30,7 +30,7 @@
 
 ## Slide 8 (recomendacoes)
 
-[Victor] Obrigado, Rodrigo! As imagens são telas de hoje, não as páginas auditadas. (Se perguntarem: o 3,48:1 do Claude é medição manual do texto de exemplo em 04/12/2026; coincide com o 3,48 de outro elemento no relatório de 2025.) A boa notícia trazida pelo artigo é que a maioria dessas barreiras não exige reescrever o back-end nem os modelos de IA. [clique] Elas estão concentradas na camada de front-end: contraste de texto, ícones sem rótulo e elementos não focáveis. [clique] Ao aplicar três intervenções simples — ajustar o token de cinza para no mínimo 4,5:1, garantir aria-label ou texto visível em todo botão e ícone, e corrigir a ordem de tabulação com foco visível e tabindex 0 — elimina-se a maior parte das violações críticas e graves sem refatoração extensa.
+[Victor] Obrigado, Rodrigo! Nos cartões estão evidências de 2025; quando o feixe passa, aparecem exemplos de hoje. A boa notícia trazida pelo artigo é que a maioria dessas barreiras não exige reescrever o back-end nem os modelos de IA. [clique] Elas estão concentradas na camada de front-end: contraste de texto, ícones sem rótulo e elementos não focáveis. [clique] Ao aplicar três intervenções simples — ajustar o token de cinza para no mínimo 4,5:1, garantir aria-label ou texto visível em todo botão e ícone, e corrigir a ordem de tabulação com foco visível e tabindex 0 — elimina-se a maior parte das violações críticas e graves sem refatoração extensa.
 
 ## Slide 9 (conclusao)
 

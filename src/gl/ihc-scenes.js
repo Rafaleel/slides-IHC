@@ -98,7 +98,17 @@ export function buildCoverGL(slide) {
   return tl;
 }
 
-/** Slide 3 (contexto): DOM only; a scanner beam sweeps the four real interfaces. */
+/** Wipes each 2025 image into today's as the linear 1.4s beam (0..1420px from x=90) crosses its column. */
+function swapAtBeam(tl, slide, columns, width, gap) {
+  slide.querySelectorAll('.xr-swap').forEach((el, i) => {
+    const at = `step-1+=${(((10 + (i % columns) * (width + gap)) / 1420) * 1.4).toFixed(2)}`;
+    const t = { duration: (width / 1420) * 1.4, ease: 'none' };
+    tl.fromTo(el.querySelector('.xr-then'), { clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 0 0 100%)', ...t }, at);
+    tl.fromTo(el.querySelector('.xr-now'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ...t }, at);
+  });
+}
+
+/** Slide 3 (contexto): DOM only; a scanner beam turns the four 2025 interfaces into today's. */
 export function buildContextoScan(slide) {
   const tl = gsap.timeline({ paused: true });
   const q = (sel) => slide.querySelectorAll(sel);
@@ -107,8 +117,9 @@ export function buildContextoScan(slide) {
   tl.fromTo(q('.xr-q, .cine-caption'), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.07 }, 0.05);
   tl.addLabel('step-1', 0.9);
   tl.fromTo(q('.xr-scan'), { autoAlpha: 0, x: 0 }, { autoAlpha: 1, duration: 0.15 }, 'step-1');
-  tl.to(q('.xr-scan'), { x: 1420, duration: 1.4, ease: 'power1.inOut' }, 'step-1');
+  tl.to(q('.xr-scan'), { x: 1420, duration: 1.4, ease: 'none' }, 'step-1');
   tl.to(q('.xr-scan'), { autoAlpha: 0, duration: 0.2 }, 'step-1+=1.4');
+  swapAtBeam(tl, slide, 4, 335, 20);
   tl.fromTo(q('.xr-finds li'), { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.2 }, 'step-1+=0.5');
   tl.addLabel('step-2', 2.65);
   return tl;
@@ -125,8 +136,9 @@ export function buildRecomendacoesGL(slide) {
   tl.fromTo(q('.xr-before'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.12 }, 0.05);
   tl.addLabel('step-1', 0.9);
   tl.fromTo(q('.xr-scan'), { autoAlpha: 0, x: 0 }, { autoAlpha: 1, duration: 0.15 }, 'step-1');
-  tl.to(q('.xr-scan'), { x: 1420, duration: 1.4, ease: 'power1.inOut' }, 'step-1');
-  tl.to(anim, { beam: 1, duration: 1.4, ease: 'power1.inOut' }, 'step-1');
+  tl.to(q('.xr-scan'), { x: 1420, duration: 1.4, ease: 'none' }, 'step-1');
+  tl.to(anim, { beam: 1, duration: 1.4, ease: 'none' }, 'step-1');
+  swapAtBeam(tl, slide, 3, 453, 20);
   tl.to(q('.xr-scan'), { autoAlpha: 0, duration: 0.2 }, 'step-1+=1.4');
   tl.fromTo(q('.xr-after'), { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.45, stagger: 0.4 }, 'step-1+=0.4');
   tl.addLabel('step-2', 2.65);
