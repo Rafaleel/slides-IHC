@@ -8,7 +8,7 @@
     "build": "vite build && node export.mjs",
     "preview": "vite preview",
     "check": "node check.mjs",
-    "qa": "node scripts/qa/run.mjs && node scripts/qa/run.mjs --nogl"
+    "qa": "node scripts/qa/sync.mjs && node scripts/qa/run.mjs && node scripts/qa/run.mjs --nogl"
   },
   "devDependencies": {
     "playwright": "^1.65.1",

@@ -9,7 +9,7 @@ const randomCode = (len) => {
   return out;
 };
 
-export function createSyncController({ getState, applyRemote, toast }) {
+export function createSyncController({ getState, applyRemote, isPrivate = () => false, toast }) {
   const pill = document.getElementById('sync-pill');
   const clientId = `${Date.now().toString(36)}-${randomCode(5)}`;
   let es = null;
@@ -19,6 +19,8 @@ export function createSyncController({ getState, applyRemote, toast }) {
   let applyingRemote = false;
   let lastSentKey = '';
   let lastSentAt = 0;
+  let roomPos = null; // last position shared with the room, either direction
+  let live = '';
 
   const isActive = () => Boolean(topic);
 
@@ -39,7 +41,8 @@ export function createSyncController({ getState, applyRemote, toast }) {
     }
     pill.hidden = false;
     pill.className = state === 'live' ? 'is-live' : state === 'err' ? 'is-err' : '';
-    pill.textContent = label;
+    live = label;
+    pill.textContent = isPrivate() ? `Sala ${room} · só nesta tela` : label;
     pill.title = 'Clique para copiar o link da sala sincronizada (S desconecta)';
   }
 
@@ -75,21 +78,37 @@ export function createSyncController({ getState, applyRemote, toast }) {
 
     if (msg.type === 'hello') {
       const { cur, step } = getState();
-      publish({ type: 'state', slide: cur, step });
+      const pos = isPrivate() ? roomPos : { slide: cur, step };
+      if (pos) publish({ type: 'state', ...pos });
       return;
     }
 
     if ((msg.type === 'go' || msg.type === 'state') && Number.isInteger(msg.slide)) {
-      const { cur, step } = getState();
-      const targetStep = Number.isInteger(msg.step) ? msg.step : 0;
-      if (msg.slide === cur && targetStep === step) return;
-      applyingRemote = true;
-      try {
-        applyRemote(msg.slide, targetStep);
-      } finally {
-        applyingRemote = false;
-      }
+      roomPos = { slide: msg.slide, step: Number.isInteger(msg.step) ? msg.step : 0 };
+      if (!isPrivate()) follow();
     }
+  }
+
+  function follow() {
+    const { cur, step } = getState();
+    if (!roomPos || (roomPos.slide === cur && roomPos.step === step)) return;
+    applyingRemote = true;
+    try {
+      applyRemote(roomPos.slide, roomPos.step);
+    } finally {
+      applyingRemote = false;
+    }
+  }
+
+  /** Call after T or J opens or closes: while open this screen browses alone, on close it rejoins. */
+  function privacyChanged() {
+    if (!topic) return;
+    if (!isPrivate()) follow();
+    else if (!roomPos) {
+      const { cur, step } = getState();
+      roomPos = { slide: cur, step };
+    }
+    if (pill) pill.textContent = isPrivate() ? `Sala ${room} · só nesta tela` : live;
   }
 
   function connect(nextRoom, nextPin = '', announce = false) {
@@ -140,6 +159,7 @@ export function createSyncController({ getState, applyRemote, toast }) {
     room = '';
     pin = '';
     topic = '';
+    roomPos = null;
     updatePill('', '');
     if (wasActive && announce) {
       try {
@@ -165,7 +185,8 @@ export function createSyncController({ getState, applyRemote, toast }) {
   }
 
   function broadcast(slide, step) {
-    if (!topic || applyingRemote) return;
+    if (!topic || applyingRemote || isPrivate()) return;
+    roomPos = { slide, step };
     const key = `${slide}:${step}`;
     const now = Date.now();
     if (key === lastSentKey && now - lastSentAt < 250) return;
@@ -195,5 +216,6 @@ export function createSyncController({ getState, applyRemote, toast }) {
     toggle,
     disconnect,
     broadcast,
+    privacyChanged,
   };
 }

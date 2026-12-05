@@ -187,6 +187,7 @@ export function initDeck(customBuilders = {}) {
   };
   const study = createStudyController(slides, mainCount, () => {
     requestAnimationFrame(fit);
+    sync?.privacyChanged();
   });
   window.addEventListener('resize', fit);
   // The frame changes size when thumbnails and fonts load.
@@ -683,6 +684,7 @@ export function initDeck(customBuilders = {}) {
         const el = $(q);
         if (el) el.style.display = 'none';
       });
+      sync?.privacyChanged();
       return;
     }
     if ([' ', 'ArrowRight', 'PageDown', 'ArrowDown'].includes(k)) {
@@ -697,6 +699,7 @@ export function initDeck(customBuilders = {}) {
       tog('#notes');
     } else if (k === 't' || k === 'T') {
       tog('#script');
+      sync?.privacyChanged();
     } else if (k === 'j' || k === 'J') {
       const on = study.toggle();
       toast(on ? 'Guia de estudo aberto (J fecha)' : 'Guia de estudo fechado');
@@ -812,6 +815,8 @@ export function initDeck(customBuilders = {}) {
     applyRemote: (targetSlide, targetStep) => {
       if (targetSlide >= 0 && targetSlide < slides.length) go(targetSlide, targetStep, false);
     },
+    // while T or J is open, this screen browses on its own and neither sends nor follows
+    isPrivate: () => study.isOpen() || $('#script')?.style.display === 'block',
     toast,
   });
 
