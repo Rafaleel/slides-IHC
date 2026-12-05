@@ -200,8 +200,8 @@ body.dark-css #bar {
   position: absolute;
   left: 100px;
   right: 100px;
-  top: 430px;
-  height: 350px;
+  top: 482px;
+  height: 318px;
   display: grid;
   grid-template-columns: 1fr 1fr;
 }
@@ -806,7 +806,7 @@ body.no-gl #stage > .slide.xr .cine-caption {
   border: 2px dashed #8e72f0;
 }
 #licoes .card {
-  min-height: 420px;
+  min-height: 318px;
 }
 
 /* backup: evidence per platform */
@@ -1069,226 +1069,330 @@ body.no-gl #stage > .slide.xr .xr-fixes > div {
 }
 
 /* ==========================================================================
-   Cover UNIPAMPA logo, Slide 10 animated lesson demos & Slide 11 AI logos
+   Cover UNIPAMPA logo, Slide 10 lesson examples & Slide 11 AI logos
    ========================================================================== */
 .cover-brand {
   display: flex;
   align-items: center;
-  gap: 18px;
-  margin-bottom: 14px;
+  gap: 30px;
+  margin-bottom: 10px;
 }
 
 .cover-brand .kick {
   margin-bottom: 0;
 }
 
-.uni-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 6px 14px;
-  border-radius: 10px;
-  background: rgba(248, 250, 252, 0.96);
-  border: 1.5px solid rgba(198, 242, 78, 0.45);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
-}
-
-.uni-badge img {
+.uni-logo {
   display: block;
-  height: 36px;
+  height: 116px;
   width: auto;
 }
 
-/* Slide 10: animated mini-examples inside each lesson card */
-#licoes .card {
-  display: flex;
-  flex-direction: column;
+/* Slide 10: one example under each lesson; the static state is the fixed one (print, ?still, reduced motion) */
+#stage > .slide.xr .lesson-demos {
+  margin-top: 22px;
 }
 
 .lesson-demo {
-  margin-top: auto;
-  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  height: 236px;
+  margin: 0;
+}
+
+.lesson-demo p {
+  margin: 0;
+}
+
+.lesson-note {
+  margin: 6px 0 0;
+  text-align: right;
+  font: 14px/1 var(--M);
+  color: #a8a8c4;
+}
+
+.ld-swap {
   display: grid;
-  gap: 10px;
+  text-align: center;
 }
 
-.ld-row,
-.ld-step {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: #0a0f18;
-  border: 1.5px solid rgba(148, 163, 184, 0.24);
-  font: 600 14px/1.2 var(--M);
+.ld-swap > p {
+  grid-area: 1 / 1;
+  font: 700 19px/1.5 var(--B);
 }
 
-.ld-bad {
-  color: #9ea9ba;
-  border-color: rgba(255, 107, 94, 0.35);
+.ld-swap code {
+  font: 700 17px var(--M);
 }
 
-.ld-bad span {
-  text-decoration: line-through;
-  text-decoration-color: rgba(255, 107, 94, 0.8);
-}
-
-.ld-bad small {
+.ld-was {
   color: #ff8a7e;
-  font-weight: 700;
+  opacity: 0;
 }
 
-.ld-good {
-  color: #eef6ff;
-  border-color: rgba(198, 242, 78, 0.65);
-}
-
-.ld-good small {
+.ld-is {
   color: #c6f24e;
-  font-weight: 700;
 }
 
-.ld-token {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px;
+/* lesson 1: the focus ring walks a chat bar */
+.d1-bar {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px 1fr 72px;
+  gap: 14px;
+  padding: 14px;
+  border: 2px solid #3a3d63;
+  border-radius: 48px;
+  background: #171929;
+}
+
+.d1-bar i {
+  display: grid;
+  place-items: center;
+  height: 64px;
+  border-radius: 32px;
+  background: #262944;
+  color: #f4f4fa;
+  font: normal 26px var(--B);
+}
+
+.d1-bar i.d1-field {
+  color: #c4c4dc;
+  font-size: 20px;
+}
+
+.d1-ring {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 82px;
+  height: 74px;
+  border: 4px solid #ffd600;
+  border-radius: 40px;
+  box-shadow: 0 0 18px rgba(255, 214, 0, 0.55);
+}
+
+.d1-key {
+  text-align: center;
+}
+
+.d1-key kbd {
+  display: inline-block;
+  padding: 6px 20px;
+  border: 2px solid #8e72f0;
+  border-bottom-width: 6px;
   border-radius: 10px;
-  background: #0a0f18;
-  border: 1.5px solid rgba(251, 191, 36, 0.35);
-  font: 600 14px/1.2 var(--M);
-  color: #f8fafc;
+  font: 700 18px var(--M);
+  color: #f4f4fa;
 }
 
-.ld-ratio::after {
-  content: '#727272 · 4,57:1 ✓';
-  color: #c6f24e;
+/* lesson 2: one token, three places */
+.d2-token {
+  padding: 12px;
+  border: 2px solid #3a3d63;
+  border-radius: 14px;
+  background: #171929;
 }
 
-.ld-chips {
+.d2-uses {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
+  gap: 14px;
+  padding-top: 26px;
 }
 
-.ld-chips span {
-  text-align: center;
-  padding: 9px 6px;
-  border-radius: 8px;
+.d2-uses::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  left: 16%;
+  right: 16%;
+  height: 3px;
+  background: #8e72f0;
+}
+
+.d2-uses span {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  padding: 12px 6px 16px;
+  border-radius: 12px;
   background: #f9f9f9;
-  color: #525252;
-  font: 700 14px/1 var(--B);
-  border: 1.5px solid #d4d4d8;
+  text-align: center;
 }
 
-.ld-step b {
-  color: #eef6ff;
+.d2-uses span::before {
+  content: '';
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  width: 3px;
+  height: 28px;
+  background: #8e72f0;
 }
 
-.ld-step span {
-  color: #94a3b8;
-  font-size: 13px;
+.d2-uses small {
+  font: 700 14px var(--M);
+  color: #4a4a4a;
 }
 
-.ld-step.s-auto {
-  border-color: rgba(56, 189, 248, 0.45);
+.d2-uses b {
+  font: 700 22px var(--B);
+  color: #727272;
 }
 
-.ld-step.s-auto span {
-  color: #7fd4ff;
+/* lesson 3: automation is the floor, the rest is built on top */
+.d3-stack {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
 }
 
-.ld-step.s-user {
-  border-color: rgba(198, 242, 78, 0.55);
+.d3-stack p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 60px;
+  border-radius: 12px;
+  border: 2px solid;
+  font: 700 20px var(--B);
 }
 
-.ld-step.s-user span {
+.d3-people {
+  width: 70%;
+  color: #ffd600;
+  border-style: dashed !important;
+}
+
+.d3-keys {
+  width: 85%;
+  color: #b9a2ff;
+}
+
+.d3-floor {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  gap: 14px;
+  color: #0a0b14;
+  background: #c6f24e;
+  border-color: #c6f24e !important;
+}
+
+.d3-floor small {
+  padding: 2px 10px;
+  border-radius: 6px;
+  background: #0a0b14;
   color: #c6f24e;
+  font: 700 15px var(--M);
+  text-transform: uppercase;
+}
+
+.d3-floor i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -40px;
+  width: 8px;
+  background: #fff;
+  box-shadow: 0 0 16px 6px rgba(255, 255, 255, 0.8);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  #licoes.on .ld-good {
-    animation: ld-focus-ring 3.2s ease-in-out infinite;
-  }
-  @keyframes ld-focus-ring {
-    0%, 20%, 100% { box-shadow: none; }
-    45%, 75% { box-shadow: 0 0 0 3px #c6f24e, 0 0 18px rgba(198, 242, 78, 0.4); }
-  }
+  /* 6s loop: first half the barrier, second half the fix */
+  #licoes.on .d1-ring { animation: d1-ring 6s ease-in-out infinite; }
+  #licoes.on .d1-add { animation: d1-add 6s steps(1) infinite; }
+  #licoes.on .d1-key kbd { animation: d1-key 1.2s ease-in-out infinite; }
+  #licoes.on .ld-was { animation: ld-was 6s linear infinite; }
+  #licoes.on .ld-is { animation: ld-is 6s linear infinite; }
+  #licoes.on .d2-uses b { animation: d2-ink 6s linear infinite; }
+  #licoes.on .d2-uses span { animation: d2-pop 6s ease-out infinite; }
+  #licoes.on .d2-uses span:nth-child(2) { animation-delay: 0.15s; }
+  #licoes.on .d2-uses span:nth-child(3) { animation-delay: 0.3s; }
+  #licoes.on .d3-floor i { animation: d3-scan 6s linear infinite; }
+  #licoes.on .d3-keys { animation: d3-rise-a 6s ease-out infinite; }
+  #licoes.on .d3-people { animation: d3-rise-b 6s ease-out infinite; }
 
-  #licoes.on .ld-chips span {
-    animation: ld-token-flip 4.2s ease-in-out infinite;
+  /* ring stops: ＋ at 0, field at 86px, send at the far right */
+  @keyframes d1-ring {
+    0%, 12% { left: calc(100% - 91px); width: 82px; }
+    18%, 30% { left: 95px; width: calc(100% - 190px); }
+    36%, 48% { left: calc(100% - 91px); width: 82px; }
+    56%, 70% { left: 9px; width: 82px; }
+    76%, 88% { left: 95px; width: calc(100% - 190px); }
+    94%, 100% { left: calc(100% - 91px); width: 82px; }
   }
-  @keyframes ld-token-flip {
-    0%, 42%, 100% { color: #8f8f8f; border-color: #e4e4e7; }
-    52%, 90% { color: #4a4a4a; border-color: #2dd4bf; }
+  @keyframes d1-add {
+    0% { box-shadow: inset 0 0 0 3px #ff8a7e; }
+    50% { box-shadow: inset 0 0 0 3px #c6f24e; }
   }
-
-  #licoes.on .ld-ratio::after {
-    animation: ld-ratio-flip 4.2s steps(1, end) infinite;
+  @keyframes d1-key {
+    0%, 70%, 100% { transform: none; border-bottom-width: 6px; }
+    85% { transform: translateY(4px); border-bottom-width: 2px; }
   }
-  @keyframes ld-ratio-flip {
-    0%, 46% { content: '#8F8F8F · 3,07:1 ✗'; color: #ff8a7e; }
-    47%, 100% { content: '#727272 · 4,57:1 ✓'; color: #c6f24e; }
+  @keyframes ld-was {
+    0%, 46% { opacity: 1; }
+    50%, 100% { opacity: 0; }
   }
-
-  #licoes.on .ld-step.s-auto {
-    animation: ld-step-glow 4.4s ease-in-out 0s infinite;
+  @keyframes ld-is {
+    0%, 50% { opacity: 0; }
+    54%, 98% { opacity: 1; }
+    100% { opacity: 0; }
   }
-  #licoes.on .ld-step.s-user {
-    animation: ld-step-glow 4.4s ease-in-out 2.2s infinite;
+  @keyframes d2-ink {
+    0%, 50% { color: #8f8f8f; }
+    54%, 100% { color: #727272; }
   }
-  @keyframes ld-step-glow {
-    0%, 35%, 100% { box-shadow: none; transform: translateX(0); }
-    12%, 26% { box-shadow: 0 0 0 2px rgba(198, 242, 78, 0.55), 0 0 18px rgba(198, 242, 78, 0.22); transform: translateX(3px); }
+  @keyframes d2-pop {
+    0%, 50%, 66%, 100% { transform: none; box-shadow: none; }
+    57% { transform: translateY(-6px); box-shadow: 0 0 0 4px #c6f24e; }
+  }
+  @keyframes d3-scan {
+    0% { left: -40px; }
+    28%, 100% { left: calc(100% + 40px); }
+  }
+  @keyframes d3-rise-a {
+    0%, 28% { opacity: 0; transform: translateY(22px); }
+    40%, 94% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+  @keyframes d3-rise-b {
+    0%, 48% { opacity: 0; transform: translateY(22px); }
+    60%, 94% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
   }
 }
 
-/* Slide 11: AI credits bar below group authors */
+/* Slide 11: the two AI logos, stacked, nothing behind them */
 .ai-credits {
-  margin-top: 26px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 14px 22px;
-  border-radius: 14px;
-  background: rgba(18, 24, 36, 0.85);
-  border: 1.5px solid rgba(148, 163, 184, 0.24);
+  display: grid;
+  justify-items: center;
+  gap: 22px;
+  margin-top: 40px;
 }
 
-.ai-credits-label {
-  font: 700 13px/1.2 var(--M);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: #9fb0c6;
-}
-
-.ai-logos {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-}
-
-.ai-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 16px;
-  border-radius: 10px;
-  background: rgba(248, 250, 252, 0.96);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.ai-badge img {
+.ai-credits > img {
   display: block;
-  height: 26px;
+  height: 44px;
   width: auto;
 }
 
-.ai-badge.ai-claude strong {
-  font: 700 20px/1 var(--H);
-  color: #1a1815;
-  letter-spacing: -0.02em;
+.ai-claude {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ai-claude img {
+  display: block;
+  height: 46px;
+  width: auto;
+}
+
+.ai-claude strong {
+  font: 700 40px/1 var(--H);
+  color: #f4f4fa;
 }
