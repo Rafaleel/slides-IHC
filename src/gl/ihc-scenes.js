@@ -101,10 +101,15 @@ export function buildCoverGL(slide) {
 /** Wipes each 2025 image into today's as the linear 1.4s beam (0..1420px from x=90) crosses its column. */
 function swapAtBeam(tl, slide, columns, width, gap) {
   slide.querySelectorAll('.xr-swap').forEach((el, i) => {
-    const at = `step-1+=${(((10 + (i % columns) * (width + gap)) / 1420) * 1.4).toFixed(2)}`;
+    const at = tl.labels['step-1'] + ((10 + (i % columns) * (width + gap)) / 1420) * 1.4;
     const t = { duration: (width / 1420) * 1.4, ease: 'none' };
-    tl.fromTo(el.querySelector('.xr-then'), { clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 0 0 100%)', ...t }, at);
-    tl.fromTo(el.querySelector('.xr-now'), { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ...t }, at);
+    const then = el.querySelector('.xr-then');
+    const now = el.querySelector('.xr-now');
+    tl.fromTo(then, { clipPath: 'inset(0 0 0 0%)' }, { clipPath: 'inset(0 0 0 100%)', ...t }, at);
+    tl.fromTo(now, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', ...t }, at);
+    // clip-path alone leaves both layers in the accessibility tree
+    tl.fromTo(now, { visibility: 'hidden' }, { visibility: 'inherit', duration: 0.01 }, at);
+    tl.set(then, { visibility: 'hidden' }, at + t.duration);
   });
 }
 

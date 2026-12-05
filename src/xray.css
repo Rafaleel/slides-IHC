@@ -36,6 +36,9 @@ body {
 }
 @supports not selector(::-webkit-scrollbar) {
   * {
+    scrollbar-color: #8e72f0 transparent;
+  }
+  #thumbs {
     scrollbar-color: #8e72f0 #171929;
   }
 }
@@ -874,7 +877,7 @@ body.no-gl #stage > .slide.xr .cine-caption {
 }
 #stage > .slide.xr .xr-fixes > div {
   gap: 10px;
-  padding-top: 140px;
+  padding-top: 128px;
 }
 body.no-gl #stage > .slide.xr .xr-fixes > div {
   padding-top: 14px;
