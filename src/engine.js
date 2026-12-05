@@ -1,6 +1,7 @@
 import gsap from 'gsap';
 import { audio } from './audio.js';
 import { createStudyController } from './study.js';
+import { createSyncController } from './sync.js';
 import { isGLActive, renderNow, resizeAllGL, toggleGL } from './gl/core.js';
 import { passagem } from './passagens/index.js';
 import { attachTransitionGL, clearTransitionGL } from './gl/transitions.js';
@@ -203,6 +204,8 @@ export function initDeck(customBuilders = {}) {
     }, 1400);
   };
 
+  let sync = null;
+
   // Populate full script modal (T)
   const scriptEl = $('#script');
   if (scriptEl) {
@@ -226,6 +229,7 @@ export function initDeck(customBuilders = {}) {
 
     onChange?.(cur);
     study.update(sl, cur);
+    sync?.broadcast(cur, step);
     document.body.classList.toggle('dark-slide', Boolean(sl.querySelector('.gl-stage.is-fullscreen')) || sl.classList.contains('tema-escuro'));
     document.body.classList.toggle('dark-css', sl.classList.contains('tema-escuro'));
     if (pg) {
@@ -696,6 +700,8 @@ export function initDeck(customBuilders = {}) {
     } else if (k === 'j' || k === 'J') {
       const on = study.toggle();
       toast(on ? 'Guia de estudo aberto (J fecha)' : 'Guia de estudo fechado');
+    } else if (k === 's' || k === 'S') {
+      sync?.toggle();
     } else if (k === 'p' || k === 'P') {
       try {
         pw = window.open('', 'falas', 'width=820,height=560');
@@ -729,7 +735,7 @@ export function initDeck(customBuilders = {}) {
 
   window.addEventListener('click', (e) => {
     // um controle só retém o clique quando está visível (o controle do slide 22 ocupa a área antes de aparecer)
-    const controle = e.target.closest('#script, #notes, #help, input, button, a, .interactive');
+    const controle = e.target.closest('#script, #notes, #help, #sync-pill, input, button, a, .interactive');
     const retem = controle?.checkVisibility({ opacityProperty: true, visibilityProperty: true });
     if (
       e.button === 0 &&
@@ -799,6 +805,15 @@ export function initDeck(customBuilders = {}) {
     syncLoop();
     return convencional;
   }
+
+  // Initialize optional remote presenter sync (zero network calls unless ?sala=... or key S).
+  sync = createSyncController({
+    getState: () => ({ cur, step }),
+    applyRemote: (targetSlide, targetStep) => {
+      if (targetSlide >= 0 && targetSlide < slides.length) go(targetSlide, targetStep, false);
+    },
+    toast,
+  });
 
   window.__deck = {
     modo,

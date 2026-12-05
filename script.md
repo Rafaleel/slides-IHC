@@ -38,7 +38,7 @@
 
 ## Slide 10 (licoes)
 
-[Participante 4] Olhando para a nossa prática em IHC e desenvolvimento de software, tiramos três lições principais desse trabalho. [clique] Primeiro, pensar em acessibilidade desde o começo — usando HTML semântico, foco visível e rótulos claros — evita bloqueios críticos quase sem custo extra. Segundo, design tokens amplificam decisões: um único cinza mal calibrado se espalha pelo produto inteiro, mas um token acessível protege todas as telas de uma vez. [clique] E terceiro, automação é piso, não teto: ferramentas como o axe-core pegam regressões rápido, mas só navegar sem mouse e testar com usuários reais revela se a experiência funciona de verdade.
+[Participante 4] Olhando para a nossa prática em IHC e desenvolvimento de software, tiramos três lições principais desse trabalho. [clique] Primeiro, pensar em acessibilidade desde o começo — usando HTML semântico, foco visível e rótulos claros — evita bloqueios críticos quase sem custo extra. [clique] Segundo, design tokens amplificam decisões: um único cinza mal calibrado se espalha pelo produto inteiro, mas um token acessível protege todas as telas de uma vez. [clique] E terceiro, automação é piso, não teto: ferramentas como o axe-core pegam regressões rápido, mas só navegar sem mouse e testar com usuários reais revela se a experiência funciona de verdade.
 
 ## Slide 11 (referencias)
 
