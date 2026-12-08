@@ -9,7 +9,7 @@ Interactive 2D+3D offline presentation deck for the **Interação Humano-Computa
 - **Reference paper (ABNT):**
   `DE SOUZA, Arthur Diniz; SILVEIRA, Erica de Castro; MONTEIRO, Ingrid Teixeira. Acessibilidade em Plataformas de IA Generativa: Uma Análise Comparativa entre Ferramentas Populares. In: PÔSTERES E DEMONSTRAÇÕES - SIMPÓSIO BRASILEIRO SOBRE FATORES HUMANOS EM SISTEMAS COMPUTACIONAIS (IHC), 24., 2025, Belo Horizonte/MG. Anais [...]. Porto Alegre: Sociedade Brasileira de Computação, 2025. p. 170–174. DOI: https://doi.org/10.5753/ihc_estendido.2025.13268.`
 - **Group members (all 4 must remain identified):** Antone Bilheri Salbego, Rafael da Silva Moral, Rodrigo Pfeiffer da Silva, Victor Bittencourt da Silva.
-- **Target speaking duration:** **8 to 10 minutes** (currently calibrated to **9.0 min** across 11 main slides + 1 Q&A backup slide).
+- **Target speaking duration:** **8 to 10 minutes** (currently calibrated to **9.0 min** across 11 slides).
 
 ## Mandatory Professor Rubric
 
@@ -36,7 +36,7 @@ Every edit must preserve all required sections:
 
 ## Architecture & Key Files
 
-- `index.html` — All 11 main slides + 1 backup slide (`#bk-wcag`), lobby chrome, speaker notes (`data-notes` with `[clique]` markers), and durations (`data-t`).
+- `index.html` — All 11 slides, lobby chrome, speaker notes (`data-notes` with `[clique]` markers), and durations (`data-t`).
 - `src/gl/ihc-scenes.js` — Custom Three.js scenes (`buildCoverGL`, `buildContextoScan`, `buildRecomendacoesGL`).
 - `src/gl/cine.js` — Dark cinematic kit (`CINE_STAGE`, `createCineSet`, `createGlassCard`, `createFlow`, `moveCamera`, `applyCamera`). Note: `drawCardFace` uses fixed `keyW = 230px`, so keep card row `key` labels **≤ 7 characters** to avoid overlapping value pills.
 - `src/gl/core.js` — Shared `WebGLRenderer`, `createGLStage`, `createContactShadow`, `loadModel`, `createPortalSwapMaterial`, `PALETTE`.
@@ -61,7 +61,6 @@ Every edit must preserve all required sections:
 | 9 | `conclusao` | Light editorial | Victor | 0:40 | 2 |
 | 10 | `licoes` | Light editorial | Victor | 0:30 | 2 |
 | 11 | `referencias` | Light editorial (ABNT) | Victor | 0:10 | 0 |
-| B1 | `bk-wcag` | Backup (WCAG 2.2 cheat sheet) | Q&A | 0:00 | 0 |
 
 ## Non-Negotiable Engineering Rules
 

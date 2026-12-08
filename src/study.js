@@ -75,7 +75,7 @@ const STUDY_BY_ID = {
       ['focus-guard 28 → 1', 'Quando o foco do teclado "pula" fora de ordem lógica (do 28º item direto para o 1º), desorientando o usuário.'],
       ['Design token', 'Variável de cor/estilo reutilizada em vários componentes; se um token nasce sem contraste, quebra várias telas juntas.'],
     ],
-    qa: 'Atenção (veja o backup B2): nos relatórios brutos, a falha automática de contraste aparece no ChatGPT e no Claude; já o texto do artigo menciona o cinza #8F8F8F também em Copilot e Gemini.',
+    qa: 'Atenção: nos relatórios brutos, a falha automática de contraste aparece no ChatGPT e no Claude; já o texto do artigo menciona o cinza #8F8F8F também em Copilot e Gemini.',
   },
   recomendacoes: {
     part: 'Participante 4 · Recomendações',
@@ -115,26 +115,7 @@ const STUDY_BY_ID = {
     terms: [
       ['DOI', 'Identificador permanente do artigo científico (10.5753/ihc_estendido.2025.13268), hospedado na SBC OpenLib.'],
     ],
-    qa: 'Deixe este slide aberto durante as perguntas; se a turma perguntar sobre critérios WCAG ou dados por plataforma, pule para os backups (slides 12 e 13).',
-  },
-  'bk-wcag': {
-    part: 'Guia WCAG 2.2',
-    what: 'Cola rápida dos códigos WCAG 2.2 mencionados no artigo — à esquerda os que falharam na auditoria; à direita os previstos para trabalhos futuros.',
-    why: 'Serve de apoio imediato se a professora ou algum colega perguntar o significado exato de um número como "2.1.1", "4.1.2" ou "2.5.8".',
-    terms: [
-      ['Nível A vs. AA', 'Nível A são requisitos básicos essenciais (teclado, nome de botão); Nível AA adiciona exigências como contraste 4,5:1.'],
-    ],
-    qa: 'Você não precisa decorar todos os códigos: basta saber que 1.4.3 é contraste, 2.1.1 é teclado, 2.4.3 é ordem do foco e 4.1.2 é nome/ARIA.',
-  },
-  'bk-evidencias': {
-    part: 'Evidências Brutas',
-    what: 'Detalha o que apareceu especificamente em cada relatório bruto publicado pelos autores em 08/06/2025 (ChatGPT, Claude, Copilot e Gemini).',
-    why: 'Protege o grupo caso alguém faça uma pergunta bem técnica sobre diferenças entre o resumo do artigo e os arquivos individuais do axe-core.',
-    terms: [
-      ['Tab stops', 'Etapa do Accessibility Insights que mapeia visualmente a ordem de foco e sinaliza elementos inalcançáveis para revisão manual.'],
-      ['nested-interactive', 'Erro de colocar um elemento clicável dentro de outro clicável (encontrado no Gemini).'],
-    ],
-    qa: 'Excelente carta na manga se a professora perguntar "mas qual foi exatamente o erro do Copilot ou do Gemini?".',
+    qa: 'Deixe este slide aberto durante as perguntas.',
   },
 };
 

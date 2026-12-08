@@ -809,43 +809,6 @@ body.no-gl #stage > .slide.xr .cine-caption {
   min-height: 318px;
 }
 
-/* backup: evidence per platform */
-.xr-evid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 18px;
-}
-.xr-evid > div {
-  padding: 16px 22px;
-  min-height: 272px;
-  border: 2px solid #3a3d63;
-  border-radius: 16px;
-  background: #171929;
-}
-.xr-evid h3 {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: 8px;
-}
-.xr-evid h3 small {
-  font: 700 18px var(--M);
-  color: #ff8a7e;
-}
-.xr-evid ul {
-  list-style: none;
-  display: grid;
-  gap: 5px;
-}
-.xr-evid li {
-  display: grid;
-  grid-template-columns: 208px 1fr;
-  gap: 12px;
-  font-size: 19px;
-  line-height: 1.35;
-}
-.xr-evid li b {
-  color: #c6f24e;
-}
 #recomendacoes .plan-b-only p + p {
   margin-top: 12px;
 }

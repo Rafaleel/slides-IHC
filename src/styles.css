@@ -1353,7 +1353,7 @@ body.no-gl .cine-caption {
 }
 
 /* Light editorial slides: projection-size type so cards use the lower half of the stage */
-:is(#objetivo, #violacoes, #conclusao, #licoes, #bk-wcag, .plan-b-only) {
+:is(#objetivo, #violacoes, #conclusao, #licoes, .plan-b-only) {
   & .card {
     padding: 34px 34px 38px;
   }

@@ -43,11 +43,3 @@
 ## Slide 11 (referencias)
 
 [Participante 4] Aqui fica a referência completa do artigo em formato ABNT, junto com as principais obras citadas no estudo e os integrantes do grupo. Ficamos à disposição para perguntas.
-
-## Backup · Slide 12 (bk-wcag)
-
-Slide de apoio para perguntas sobre os critérios específicos da WCAG 2.2 mencionados no artigo.
-
-## Backup · Slide 13 (bk-evidencias)
-
-Slide de apoio: exemplos tirados dos relatórios brutos publicados pelos autores. Atenção em perguntas: nesses relatórios a falha automática de contraste aparece no ChatGPT e no Claude; Copilot e Gemini passam na regra color-contrast, embora o texto do artigo cite o cinza #8F8F8F também neles. O relatório do Gemini também não registra falha de rótulo (button-name ou aria-label), apesar de o artigo dizer que ele repete problemas de contraste e rotulagem.
